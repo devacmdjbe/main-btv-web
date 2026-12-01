@@ -1,0 +1,345 @@
+/* Brahmins TV dual-video landing experience — Phase 1 */
+.tv-stage{padding:58px 0 84px;background:radial-gradient(circle at 12% 0%,#32104a 0,#12091c 48%,#09050e 100%);color:#fff;scroll-margin-top:86px}
+.tv-stage *{box-sizing:border-box}
+.tv-wrap{width:min(1240px,calc(100% - 36px));margin:0 auto}
+.tv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.tv-kicker{margin:0 0 7px;color:#f6c94e;font-size:11px;font-weight:900;letter-spacing:.18em}
+.tv-head h2{margin:0;color:#fff;font:800 clamp(30px,4vw,46px)/1.05 'Playfair Display',Georgia,serif}
+.tv-intro{max-width:720px;margin:10px 0 0;color:#d1c4db;font-size:14px}
+.tv-layout-controls{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+.tv-layout-controls button,.tv-action{border:1px solid #74518a;border-radius:999px;background:#21102e;color:#f8efff;padding:9px 13px;font:800 11px 'DM Sans',Arial,sans-serif;cursor:pointer}
+.tv-layout-controls button:hover,.tv-layout-controls button[aria-pressed=true],.tv-action:hover{border-color:#f6c94e;background:#3b1b51;color:#ffe39a}
+.tv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tv-panel{min-width:0;overflow:hidden;border:1px solid #f6c94e66;border-radius:17px;background:linear-gradient(145deg,#21102e,#100819);box-shadow:0 18px 48px #0007}
+.tv-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px 12px}
+.tv-panel-head strong{display:block;color:#fff;font-size:15px;letter-spacing:.04em}
+.tv-panel-head span{display:block;margin-top:2px;color:#c9b8d4;font-size:11px}
+.tv-tag{flex:none;border:1px solid #f6c94e88;border-radius:999px;padding:5px 9px;color:#f6c94e;font-size:9px;font-weight:900;letter-spacing:.1em}
+.tv-screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#050308}
+.tv-screen:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,#2d1740,#050308 72%)}
+.tv-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.tv-poster[hidden],.tv-screen-overlay[hidden]{display:none}
+.tv-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.tv-screen-overlay{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;background:linear-gradient(0deg,#08040dcc,#08040d33)}
+.tv-screen-overlay p{max-width:440px;margin:0;color:#f3eaf7;font-size:13px;text-shadow:0 2px 8px #000}
+.tv-play-main{border:1px solid #ffe39a;border-radius:999px;background:linear-gradient(135deg,#f6c94e,#ffe7a0);color:#241407;padding:11px 19px;font:900 12px 'DM Sans',Arial,sans-serif;cursor:pointer;box-shadow:0 6px 22px #0006}
+.tv-play-main:disabled{opacity:.55;cursor:wait}
+.tv-details{padding:13px 17px 2px;min-height:67px}
+.tv-video-title{margin:0;color:#fff;font-size:14px;font-weight:800;line-height:1.4}
+.tv-video-meta{margin:5px 0 0;color:#b8a8c3;font-size:11px}
+.tv-actions{display:flex;flex-wrap:wrap;gap:7px;padding:12px 17px 16px}
+.tv-action:disabled{opacity:.35;cursor:not-allowed}
+.tv-status{min-height:17px;padding:0 17px 10px;color:#cbbbd5;font-size:11px}
+.tv-stage.tv-layout-left .tv-panel[data-panel=right],.tv-stage.tv-layout-right .tv-panel[data-panel=left]{display:none}
+.tv-stage.tv-layout-left .tv-panel[data-panel=left],.tv-stage.tv-layout-right .tv-panel[data-panel=right]{grid-column:1/-1}
+.tv-stage.tv-layout-left .tv-screen,.tv-stage.tv-layout-right .tv-screen{aspect-ratio:16/9}
+.tv-footnote{margin:17px 0 0;color:#a998b5;font-size:11px;line-height:1.5}
+@media(max-width:820px){.tv-head{display:block}.tv-layout-controls{justify-content:flex-start;margin-top:17px}.tv-grid{gap:12px}.tv-panel-head{padding:12px}.tv-details{padding:11px 12px 2px}.tv-actions{padding:10px 12px 13px}.tv-status{padding:0 12px 9px}}
+@media(max-width:620px){.tv-stage{padding:42px 0 74px}.tv-wrap{width:calc(100% - 24px)}.tv-grid{grid-template-columns:1fr}.tv-layout-controls button{padding:8px 10px;font-size:10px}.tv-panel-head strong{font-size:13px}.tv-screen{aspect-ratio:16/9}.tv-stage.tv-layout-left .tv-panel[data-panel=left],.tv-stage.tv-layout-right .tv-panel[data-panel=right]{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.tv-stage *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Phase 1 immersive hierarchy: videos first, explanation and layout controls below. */
+.tv-stage{
+  padding:26px 0 76px;
+  background:
+    radial-gradient(ellipse at 18% 18%,#50116f 0,transparent 42%),
+    radial-gradient(ellipse at 86% 12%,#6b4310 0,transparent 34%),
+    linear-gradient(180deg,#0a0410 0%,#170823 55%,#09040e 100%);
+}
+.tv-wrap{width:min(1480px,calc(100% - 44px))}
+.tv-grid{gap:20px}
+.tv-panel{
+  border:1px solid #f6c94e88;
+  border-radius:20px;
+  box-shadow:0 0 0 1px #a53de522,0 18px 54px #000a,0 0 28px #8e27c733;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.tv-panel:first-child{border-color:#b64cffaa;box-shadow:0 0 0 1px #b64cff33,0 18px 54px #000a,0 0 30px #a42cff44}
+.tv-panel:hover{transform:translateY(-3px);box-shadow:0 24px 64px #000b,0 0 34px #f6c94e33}
+.tv-panel-head{
+  min-height:58px;
+  padding:14px 18px;
+  background:linear-gradient(105deg,#291039,#160a20 65%,#24112f);
+  border-bottom:1px solid #f6c94e33;
+}
+.tv-panel:first-child .tv-panel-head{background:linear-gradient(105deg,#35104f,#170a22 72%,#271036)}
+.tv-screen{aspect-ratio:16/9}
+.tv-details{padding:14px 18px 2px}
+.tv-actions{padding:12px 18px 16px}
+.tv-head{
+  display:block;
+  max-width:1000px;
+  margin:30px auto 0;
+  text-align:center;
+}
+.tv-head>div:first-child{max-width:900px;margin:0 auto}
+.tv-kicker{font-size:11px;letter-spacing:.22em}
+.tv-head h2{font-size:clamp(34px,4.3vw,54px);margin:7px 0 10px}
+.tv-intro{max-width:850px;margin:0 auto;color:#d8cbe1;font-size:15px;line-height:1.65}
+.tv-layout-controls{justify-content:center;margin-top:20px;gap:10px}
+.tv-layout-controls button{padding:11px 18px;font-size:12px;box-shadow:0 5px 18px #0005}
+.tv-layout-controls button[aria-pressed=true]{background:linear-gradient(135deg,#f6c94e,#ffe6a0);border-color:#ffe08a;color:#241407}
+.tv-footnote{max-width:1000px;margin:20px auto 0;text-align:center}
+@media(max-width:820px){
+  .tv-wrap{width:calc(100% - 28px)}
+  .tv-grid{gap:14px}
+  .tv-head{margin-top:24px}
+}
+@media(max-width:620px){
+  .tv-stage{padding:16px 0 68px}
+  .tv-wrap{width:calc(100% - 20px)}
+  .tv-grid{grid-template-columns:1fr;gap:14px}
+  .tv-head{margin-top:22px}
+  .tv-head h2{font-size:34px}
+  .tv-intro{font-size:13px}
+  .tv-layout-controls{gap:7px}
+  .tv-layout-controls button{padding:9px 11px;font-size:10px}
+  .tv-panel-head{min-height:54px;padding:11px 13px}
+  .tv-details{padding:11px 13px 2px}
+  .tv-actions{padding:10px 13px 13px}
+}
+@media(prefers-reduced-motion:reduce){.tv-panel{transition:none}}
+
+/* Make the skip-to-next action easy to spot on both screens. */
+.tv-actions [data-action="next"]{
+  border-color:#f6c94e;
+  background:linear-gradient(135deg,#f6c94e,#ffe6a0);
+  color:#241407;
+  font-weight:900;
+}
+.tv-actions [data-action="next"]:hover{
+  background:linear-gradient(135deg,#ffe6a0,#f6c94e);
+  color:#170b20;
+  box-shadow:0 0 18px #f6c94e66;
+}
+.tv-actions [data-action="next"]:disabled{opacity:.45}
+
+
+/* Discreet in-player skip control: visible without obscuring the video. */
+.tv-screen .tv-next-overlay{
+  position:absolute;
+  z-index:5;
+  top:50%;
+  right:12px;
+  transform:translateY(-50%);
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:58px;
+  padding:0 0 5px 2px;
+  border:1px solid #ffffff75;
+  border-radius:999px;
+  background:#08040d99;
+  color:#fff;
+  font:400 42px/1 Arial,sans-serif;
+  cursor:pointer;
+  opacity:.82;
+  backdrop-filter:blur(5px);
+  box-shadow:0 3px 16px #0007;
+  transition:opacity .18s ease,background .18s ease,transform .18s ease;
+}
+.tv-screen .tv-next-overlay:hover,
+.tv-screen .tv-next-overlay:focus-visible{
+  opacity:1;
+  background:#f6c94e;
+  color:#241407;
+  border-color:#ffe6a0;
+  transform:translateY(-50%) scale(1.06);
+  outline:2px solid #fff;
+  outline-offset:2px;
+}
+.tv-screen .tv-next-overlay:disabled{opacity:.25;cursor:not-allowed}
+@media(max-width:620px){
+  .tv-screen .tv-next-overlay{right:8px;width:38px;height:50px;font-size:36px}
+}
+
+
+/* Ensure the skip arrow stays above the embedded YouTube iframe on both screens. */
+.tv-screen{isolation:isolate}
+.tv-screen iframe{z-index:1!important}
+.tv-screen .tv-poster{z-index:0}
+.tv-screen .tv-next-overlay{
+  z-index:20!important;
+  pointer-events:auto!important;
+  visibility:visible!important;
+}
+
+
+/* Mute control stays visible over each player, even on mobile. */
+.tv-screen{isolation:isolate}
+.tv-screen iframe{z-index:1!important}
+.tv-screen .tv-next-overlay{z-index:21!important;pointer-events:auto!important}
+.tv-screen .tv-mute-overlay{
+  position:absolute;z-index:22!important;left:12px;bottom:12px;
+  display:grid;place-items:center;min-width:48px;height:44px;padding:0 12px;
+  border:1px solid #ffffff99;border-radius:999px;
+  background:#08040dcc;color:#fff;font:700 19px/1 Arial,sans-serif;
+  cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 3px 18px #0009;
+  opacity:.96;pointer-events:auto!important;
+}
+.tv-screen .tv-mute-overlay:hover,.tv-screen .tv-mute-overlay:focus-visible{
+  background:#f6c94e;color:#241407;outline:2px solid #fff;outline-offset:2px;
+}
+.tv-screen .tv-mute-overlay:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:620px){
+  .tv-screen .tv-mute-overlay{left:8px;bottom:8px;min-width:42px;height:40px}
+}
+
+/* Keep mute control visible in upper-left, away from the fixed Flash News ticker. */
+#tv-stage .tv-screen .tv-mute-overlay{
+ position:absolute!important;z-index:30!important;top:12px!important;left:12px!important;
+ bottom:auto!important;right:auto!important;display:grid!important;place-items:center!important;
+ width:46px!important;min-width:46px!important;height:42px!important;padding:0!important;
+ border:1px solid #fff9!important;border-radius:999px!important;background:#08040de8!important;
+ color:#fff!important;font:700 20px/1 Arial,sans-serif!important;opacity:1!important;
+ visibility:visible!important;pointer-events:auto!important;cursor:pointer!important;
+ box-shadow:0 3px 16px #000b!important;
+}
+#tv-stage .tv-screen .tv-mute-overlay:disabled{opacity:.85!important;cursor:default}
+#tv-stage .tv-screen .tv-next-overlay{top:50%!important;right:12px!important;left:auto!important;bottom:auto!important;z-index:29!important}
+/* Do not shade the bottom of the video: YouTube captions must remain clear. */
+#tv-stage .tv-screen:after{
+ content:none!important;
+ display:none!important;
+}
+@media(max-width:760px){
+ #tv-stage .tv-screen .tv-mute-overlay{top:8px!important;left:8px!important;width:42px!important;min-width:42px!important;height:40px!important}
+ /* Caption gradient intentionally disabled on mobile too. */
+}
+
+
+/* Per-screen fullscreen control, top-right opposite the mute toggle. */
+#tv-stage .tv-screen .tv-fullscreen-overlay{
+ position:absolute!important;z-index:31!important;top:12px!important;right:12px!important;
+ left:auto!important;bottom:auto!important;display:grid!important;place-items:center!important;
+ width:42px!important;height:42px!important;padding:0!important;
+ border:1px solid #ffffff99!important;border-radius:999px!important;
+ background:#08040de8!important;color:#fff!important;
+ font:700 25px/1 Arial,sans-serif!important;cursor:pointer!important;
+ opacity:.94!important;visibility:visible!important;pointer-events:auto!important;
+ box-shadow:0 3px 16px #000b!important;backdrop-filter:blur(5px);
+}
+#tv-stage .tv-screen .tv-fullscreen-overlay:hover,
+#tv-stage .tv-screen .tv-fullscreen-overlay:focus-visible{
+ background:#f6c94e!important;color:#241407!important;outline:2px solid #fff;outline-offset:2px;
+}
+#tv-stage .tv-screen:fullscreen{
+ width:100vw!important;height:100vh!important;max-height:none!important;
+ aspect-ratio:auto!important;background:#000!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#tv-stage .tv-screen:fullscreen iframe{
+ width:100%!important;height:100%!important;max-width:100vw!important;max-height:100vh!important;
+}
+#tv-stage .tv-screen:fullscreen .tv-fullscreen-overlay{top:18px!important;right:18px!important}
+#tv-stage .tv-screen:fullscreen .tv-mute-overlay{top:18px!important;left:18px!important}
+#tv-stage .tv-screen:fullscreen .tv-next-overlay{right:18px!important}
+@media(max-width:760px){
+ #tv-stage .tv-screen .tv-fullscreen-overlay{top:8px!important;right:8px!important;width:38px!important;height:38px!important;font-size:22px!important}
+}
+
+
+/* Single-channel landing player: trending panel removed. */
+#tv-stage .tv-wrap{width:min(1180px,calc(100% - 36px))}
+#tv-stage .tv-head{margin:4px auto 24px;text-align:center}
+#tv-stage .tv-head>div:first-child{max-width:1000px;margin:0 auto}
+#tv-stage .tv-grid{display:grid;grid-template-columns:minmax(0,1fr);max-width:1120px;margin:0 auto}
+#tv-stage .tv-panel{width:100%;border-color:#f6c94eaa}
+#tv-stage .tv-screen{aspect-ratio:16/9}
+#tv-stage .tv-footnote{max-width:1000px;margin:18px auto 0;text-align:center}
+@media(max-width:620px){
+  #tv-stage .tv-wrap{width:calc(100% - 20px)}
+  #tv-stage .tv-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+
+/* Mirrored mute/unmute control at the top-right, beside fullscreen. */
+#tv-stage .tv-screen .tv-mute-right{
+  left:auto!important;right:62px!important;top:12px!important;bottom:auto!important;
+}
+@media(max-width:760px){
+  #tv-stage .tv-screen .tv-mute-right{right:54px!important;top:8px!important;}
+}
+#tv-stage .tv-screen:fullscreen .tv-mute-right{right:72px!important;top:18px!important;}
+
+
+/* Keep custom mute buttons in the channel header, clear of YouTube's native overlay. */
+#tv-stage .tv-panel-head{position:relative;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;}
+#tv-stage .tv-panel-head>div:first-of-type{flex:1;min-width:0;}
+#tv-stage .tv-header-right{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+#tv-stage .tv-panel-head .tv-mute-overlay{
+ position:static!important;inset:auto!important;transform:none!important;
+ display:grid!important;place-items:center!important;width:34px!important;min-width:34px!important;height:32px!important;
+ padding:0!important;border:1px solid #ffffff99!important;border-radius:999px!important;
+ background:#08040de8!important;color:#fff!important;font:700 17px/1 Arial,sans-serif!important;
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;cursor:pointer!important;
+ box-shadow:0 2px 8px #0008!important;backdrop-filter:blur(5px);
+}
+#tv-stage .tv-panel-head .tv-mute-overlay:hover{background:#f6c94e!important;color:#241407!important;}
+@media(max-width:760px){
+ #tv-stage .tv-panel-head{gap:6px!important;padding:4px 8px!important;}
+ #tv-stage .tv-header-right{gap:6px;}
+ #tv-stage .tv-panel-head .tv-mute-overlay{width:30px!important;min-width:30px!important;height:29px!important;font-size:15px!important;}
+}
+
+
+/* Mobile portrait viewing hint: visible only while the channel video is playing. */
+#tv-stage .tv-screen .tv-rotate-hint{
+  display:none;
+  position:absolute;
+  z-index:28;
+  top:10px;
+  right:10px;
+  left:auto;
+  transform:none;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  padding:0;
+  border:1px solid #f6c94e88;
+  border-radius:50%;
+  background:#100719bb;
+  color:#f6c94e;
+  box-shadow:0 2px 10px #0006;
+  pointer-events:none;
+}
+#tv-stage .tv-screen .tv-rotate-hint span:not(.tv-rotate-icon){display:none}
+#tv-stage .tv-screen .tv-rotate-icon{
+  color:#f6c94e;
+  font-size:22px;
+  line-height:1;
+  flex:none;
+  animation:tv-rotate-prompt 2s ease-in-out infinite;
+}
+@keyframes tv-rotate-prompt{
+  0%,100%{transform:rotate(0)}
+  45%,65%{transform:rotate(90deg)}
+}
+@media(max-width:760px) and (orientation:portrait){
+  #tv-stage .tv-screen .tv-rotate-hint{display:none!important}
+}
+@media(max-width:760px) and (orientation:landscape){
+  #tv-stage .tv-screen.tv-playing .tv-rotate-hint{display:flex}
+}
+@media(prefers-reduced-motion:reduce){
+  #tv-stage .tv-screen .tv-rotate-icon{animation:none}
+}
+
+
+/* Mobile-first portrait channel window: no fullscreen tap required. */
+@media(max-width:760px) and (orientation:portrait){
+  /* Explicit height is required: aspect-ratio alone was being overridden by the embedded player layout. */
+  #tv-stage .tv-screen{
+    aspect-ratio:auto!important;
+    width:100%!important;
+    height:min(calc((100vw - 20px) * 1.7777778),72svh)!important;
+    min-height:0!important;
+    max-height:none!important;
+    flex:none!important;
+  }
+  #tv-stage .tv-screen iframe,
+  #tv-stage .tv-screen .tv-youtube-player{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  }
+}

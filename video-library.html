@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Browse Brahmins TV videos and playlists. Watch the latest uploads, interviews, culture, heritage and community videos.">
+<meta name="theme-color" content="#100719">
+<title>Video Library | Brahmins TV</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--ink:#160d20;--dark:#08040d;--purple:#35104f;--gold:#f6c94e;--muted:#716777;--line:#eadff0;--max:1240px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:16px/1.6 'DM Sans',Arial,sans-serif;background:#faf8fc}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+header{background:#100719;color:#fff;border-bottom:1px solid #ffffff20}.nav{min-height:72px;display:flex;align-items:center;gap:20px}.brand{font:800 27px/1 'Playfair Display',serif;color:var(--gold);margin-right:auto}.nav a:not(.brand){font-weight:700;font-size:14px;color:#eee7f1}.nav a:hover{color:var(--gold)}
+.hero{background:radial-gradient(circle at 80% 20%,#632786 0,#2a103d 35%,#100719 75%);color:#fff;padding:52px 0 44px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.18em}.hero h1{font:800 clamp(38px,6vw,66px)/1.02 'Playfair Display',serif;margin:10px 0 12px}.hero p{color:#e3d9e9;max-width:680px;margin:0}.hero strong{color:var(--gold)}
+main{padding:32px 0 70px}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:18px}.search{width:100%;padding:14px 16px;border:1px solid #d9cde0;border-radius:12px;font:inherit;background:#fff;outline-color:#7a38b2}.select{padding:14px;border:1px solid #d9cde0;border-radius:12px;background:#fff;font:inherit;max-width:100%;min-width:220px}.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 15px}.tab{border:1px solid #dfd3e7;background:#fff;color:#493654;border-radius:999px;padding:9px 15px;font:800 12px 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer}.tab.active,.tab:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
+.status{color:var(--muted);font-size:13px;margin:10px 0 18px;min-height:22px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 25px #2810360a;min-width:0}.play{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:#100719}.thumb{width:100%;height:100%;aspect-ratio:9/16;object-fit:cover;object-position:center;display:block;background:#100719}.thumb.is-vertical{aspect-ratio:9/16;object-fit:cover;object-position:center;background:#100719}.play.is-vertical{aspect-ratio:9/16;overflow:hidden;background:#100719}.play.is-vertical .thumb{width:100%;height:100%;display:block}.play{position:relative;display:block}.play:after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#160d20d9;color:var(--gold);font-size:18px;padding-left:3px;box-shadow:0 4px 16px #0004}.card-body{padding:14px}.card h3{font-size:15px;line-height:1.4;margin:0 0 8px;color:#291534;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta{font-size:12px;color:var(--muted)}.actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.smallbtn{border:1px solid #dfd3e7;background:#fff;border-radius:999px;padding:7px 11px;font-weight:800;font-size:11px;cursor:pointer}.smallbtn:hover{background:#fff4d4}.playlist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.playlist{display:flex;flex-direction:column;align-items:flex-start;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px;cursor:pointer;text-align:left;min-height:120px}.playlist b{font-size:15px;color:#35104f}.playlist span{font-size:12px;color:var(--muted);margin-top:6px}.playlist:hover{border-color:#7a38b2;transform:translateY(-1px)}.section-title{font:700 27px/1.2 'Playfair Display',serif;margin:28px 0 14px}.loadmore{display:block;margin:26px auto 0;padding:13px 22px;border:0;border-radius:999px;background:var(--gold);color:#251407;font-weight:900;cursor:pointer}.loadmore[hidden]{display:none}.empty{background:#fff;border:1px dashed #d9cde0;border-radius:16px;padding:28px;color:var(--muted)}.hidden{display:none!important}.player-wrap{position:fixed;inset:0;background:#08040de8;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.player-wrap.open{display:flex}.player-box{width:min(960px,100%);background:#100719;border:1px solid #f6c94e55;border-radius:18px;padding:12px;position:relative}.player-box.vertical{width:min(420px,100%)}.player-head{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#fff;padding:5px 4px 12px}.player-head h2{font-size:15px;margin:0}.close{border:0;border-radius:50%;width:36px;height:36px;background:#ffffff18;color:#fff;font-size:24px;cursor:pointer}.frame{width:100%;aspect-ratio:16/9;border:0;display:block;border-radius:10px}.frame.vertical{aspect-ratio:9/16}.footer{background:#100719;color:#c9bdd2;padding:24px 0;font-size:12px}.footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer a{color:var(--gold)}
+/* Enforce portrait thumbnails for every library item, including landscape uploads. */
+.card > a.play{display:block;width:100%;height:auto;aspect-ratio:9 / 16 !important;overflow:hidden;background:#100719}
+.card > a.play > img.thumb{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center}
+@media(max-width:850px){.grid,.playlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:1fr}.select{width:100%}}
+@media(max-width:520px){.wrap{width:min(var(--max),calc(100% - 24px))}.nav{min-height:62px}.brand{font-size:23px}.nav a:not(.brand){font-size:12px}.hero{padding:38px 0 32px}.grid,.playlist-grid{grid-template-columns:1fr 1fr;gap:10px}.card-body{padding:10px}.card h3{font-size:13px}.meta{font-size:11px}.actions{flex-wrap:wrap}.smallbtn{font-size:10px;padding:7px 9px}.play:after{width:38px;height:38px;font-size:15px}.section-title{font-size:24px}}
+@media(max-width:360px){.grid,.playlist-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">BRAHMINS TV</a><a href="index.html">Home</a><a href="https://www.youtube.com/@brahminstv" target="_blank" rel="noopener">YouTube ↗</a></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">UNBOWED. UNAFRAID.</div><h1>Watch Brahmins TV.</h1><p>Explore the channel's latest uploads and public playlists in one place. <strong>New videos appear automatically</strong> as YouTube updates the channel.</p></div></section>
+<main class="wrap">
+<div class="toolbar"><input class="search" id="search" type="search" placeholder="Search video titles…" aria-label="Search video titles"><select class="select" id="playlistSelect" aria-label="Choose playlist"><option value="">All uploads</option></select></div>
+<div class="tabs"><button class="tab active" data-view="videos">Latest uploads</button><button class="tab" data-view="playlists">Browse playlists</button></div>
+<div id="status" class="status" role="status" aria-live="polite">Connecting to YouTube…</div>
+<div id="videosView"><h2 class="section-title" id="videoHeading">Latest uploads</h2><div id="videoGrid" class="grid"></div><div id="videoEmpty" class="empty hidden">No videos found. Try another search or choose a different playlist.</div><button id="loadMore" class="loadmore" hidden>Load more videos</button></div>
+<div id="playlistsView" class="hidden"><h2 class="section-title">Public playlists</h2><div id="playlistGrid" class="playlist-grid"></div><div id="playlistEmpty" class="empty hidden">No public playlists were returned.</div></div>
+</main>
+<div class="player-wrap" id="player" role="dialog" aria-modal="true" aria-label="YouTube video player"><div class="player-box"><div class="player-head"><h2 id="playerTitle">Brahmins TV video</h2><button class="close" id="closePlayer" aria-label="Close player">×</button></div><iframe class="frame" id="playerFrame" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+<footer class="footer"><div class="wrap"><span>Brahmins TV — Unbowed. Unafraid.</span><span><a href="https://www.youtube.com/@brahminstv" target="_blank" rel="noopener">Subscribe on YouTube ↗</a> · <a href="index.html">Back to BrahminsTV.com</a></span></div></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const state = { view: "videos", playlistId: "", pageToken: "", loading: false, videos: [], playlists: [], query: "" };
+  // Add a video ID here only after verifying the actual upload is vertical (9:16).
+  // Unverified videos intentionally stay 16:9 to prevent incorrect player framing.
+  const VERIFIED_SHORTS = new Set([
+    "W0GX2MUW0h4", "niGIHi4YB3Q", "HSFMRrKzc2Y", "_8d2vzcticM", "hJyrXBRzVAo", "MMnVS4Gb4FY", "0e9LFxBevuA", "8nEyPiBWuVY", "Frx7RNZRaUY", "HphWLbdz2h0"
+  ]);
+  const api = (params) => fetch("/api/youtube?" + new URLSearchParams(params), { headers: { accept: "application/json" } }).then(async r => {
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || "Unable to load YouTube content.");
+    return data;
+  });
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
+  const dateLabel = value => { if (!value) return ""; const d = new Date(value); return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}); };
+  const thumbFor = item => {
+    const t = item?.snippet?.thumbnails || {};
+    return t.maxres?.url || t.standard?.url || t.high?.url || t.medium?.url || t.default?.url || "";
+  };
+  const videoIdFor = item => item?.contentDetails?.videoId || item?.snippet?.resourceId?.videoId || "";
+  function renderVideos() {
+    const q = state.query.trim().toLowerCase();
+    const visible = state.videos.filter(v => !q || (v.snippet?.title || "").toLowerCase().includes(q));
+    $("videoGrid").innerHTML = visible.map(v => {
+      const id = videoIdFor(v); if (!id) return "";
+      const title = v.snippet?.title || "Brahmins TV video";
+      const thumb = thumbFor(v);
+      const isVertical = VERIFIED_SHORTS.has(id);
+      const verticalClass = isVertical ? " is-vertical" : "";
+      const verticalData = isVertical ? "true" : "false";
+      const date = dateLabel(v.contentDetails?.videoPublishedAt || v.snippet?.publishedAt);
+      return '<article class="card"><a class="play'+verticalClass+'" style="display:block;width:100%;aspect-ratio:9/16;overflow:hidden;background:#100719" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+'" data-play="'+encodeURIComponent(id)+'" data-title="'+escapeHtml(title)+'" data-vertical="'+verticalData+'" aria-label="Play '+escapeHtml(title)+'"><img class="thumb'+verticalClass+'" style="display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center" loading="lazy" src="'+escapeHtml(thumb)+'" alt="" onerror="this.style.visibility=\'hidden\'"></a><div class="card-body"><h3>'+escapeHtml(title)+'</h3><div class="meta">'+escapeHtml(date)+'</div><div class="actions"><button class="smallbtn" data-play="'+encodeURIComponent(id)+'" data-title="'+escapeHtml(title)+'" data-vertical="'+verticalData+'">▶ Play here</button><a class="smallbtn" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+'" target="_blank" rel="noopener">YouTube ↗</a></div></div></article>';
+    }).join("");
+    $("videoEmpty").classList.toggle("hidden", visible.length > 0);
+    $("loadMore").hidden = !state.pageToken || Boolean(q);
+  }
+  function renderPlaylists() {
+    const q = state.query.trim().toLowerCase();
+    const visible = state.playlists.filter(p => !q || (p.snippet?.title || "").toLowerCase().includes(q));
+    $("playlistGrid").innerHTML = visible.map(p => '<button class="playlist" data-open-playlist="'+escapeHtml(p.id)+'"><b>'+escapeHtml(p.snippet?.title || "Untitled playlist")+'</b><span>'+escapeHtml(p.contentDetails?.itemCount ?? "")+' videos · Open playlist →</span></button>').join("");
+    $("playlistEmpty").classList.toggle("hidden", visible.length > 0);
+  }
+  async function loadPlaylists() {
+    $("status").textContent = "Loading public playlists…";
+    const all = []; let token = "";
+    // Paginate through all public playlists, not just the first 50.
+    do {
+      const data = await api({type:"playlists", ...(token ? {pageToken:token} : {})});
+      all.push(...(data.items || [])); token = data.nextPageToken || "";
+    } while (token && all.length < 500);
+    // Keep the News Bulletin playlist first, regardless of YouTube ordering.
+    const newsBulletinIndex = all.findIndex(p => /news\s*bulletin/i.test((p.snippet && p.snippet.title) || ""));
+    if (newsBulletinIndex > 0) {
+      const newsBulletin = all.splice(newsBulletinIndex, 1)[0];
+      all.unshift(newsBulletin);
+    }
+    state.playlists = all;
+    const select = $("playlistSelect");
+    select.innerHTML = '<option value="">All uploads</option>' + all.map(p => '<option value="'+escapeHtml(p.id)+'">'+escapeHtml(p.snippet?.title || "Untitled playlist")+'</option>').join("");
+    renderPlaylists();
+  }
+  async function loadVideos(reset = false) {
+    if (state.loading) return;
+    state.loading = true; $("loadMore").disabled = true; $("status").textContent = "Loading videos from YouTube…";
+    if (reset) { state.videos = []; state.pageToken = ""; $("videoGrid").innerHTML = ""; }
+    try {
+      const params = state.playlistId ? {type:"videos",playlistId:state.playlistId} : {type:"uploads"};
+      if (state.pageToken) params.pageToken = state.pageToken;
+      const data = await api(params);
+      state.videos.push(...(data.items || [])); state.pageToken = data.nextPageToken || "";
+      renderVideos();
+      $("status").textContent = state.videos.length + (state.playlistId ? " videos loaded from this playlist." : " uploads loaded.") + (state.pageToken ? " Load more to continue." : "");
+    } catch (err) {
+      $("status").textContent = err.message;
+      if (err.message.includes("not configured")) $("status").textContent = "Setup needed: add the YOUTUBE_API_KEY secret in Cloudflare Pages, then redeploy this preview.";
+    } finally { state.loading = false; $("loadMore").disabled = false; }
+  }
+  document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+    state.view = btn.dataset.view;
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+    $("videosView").classList.toggle("hidden", state.view !== "videos");
+    $("playlistsView").classList.toggle("hidden", state.view !== "playlists");
+    renderPlaylists(); renderVideos();
+  }));
+  $("search").addEventListener("input", e => { state.query = e.target.value; renderVideos(); renderPlaylists(); });
+  $("playlistSelect").addEventListener("change", async e => {
+    state.playlistId = e.target.value; $("videoHeading").textContent = state.playlistId ? (e.target.selectedOptions[0]?.textContent || "Playlist videos") : "Latest uploads";
+    state.view = "videos"; document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.view === "videos"));
+    $("videosView").classList.remove("hidden"); $("playlistsView").classList.add("hidden"); await loadVideos(true);
+  });
+  $("loadMore").addEventListener("click", () => loadVideos(false));
+  document.addEventListener("click", e => {
+    const playlist = e.target.closest("[data-open-playlist]");
+    if (playlist) { const id = playlist.dataset.openPlaylist; $("playlistSelect").value = id; $("playlistSelect").dispatchEvent(new Event("change")); return; }
+    const play = e.target.closest("[data-play]");
+    if (play) { e.preventDefault(); const id = decodeURIComponent(play.dataset.play); const isVertical = play.dataset.vertical === "true"; $("playerTitle").textContent = play.dataset.title || "Brahmins TV video"; document.querySelector(".player-box").classList.toggle("vertical", isVertical); $("playerFrame").classList.toggle("vertical", isVertical); $("playerFrame").src = "https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0"; $("player").classList.add("open"); $("closePlayer").focus(); }
+  });
+  function closePlayer(){ $("player").classList.remove("open"); $("playerFrame").src = ""; document.querySelector(".player-box").classList.remove("vertical"); $("playerFrame").classList.remove("vertical"); }
+  $("closePlayer").addEventListener("click", closePlayer);
+  $("player").addEventListener("click", e => { if (e.target === $("player")) closePlayer(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closePlayer(); });
+  (async () => { try { await loadPlaylists(); await loadVideos(true); } catch (err) { $("status").textContent = err.message; } })();
+})();
+</script>
+</body></html>
