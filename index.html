@@ -215,7 +215,87 @@ section[id]{scroll-margin-top:92px}
 @keyframes home-news-pulse{50%{opacity:.45;box-shadow:0 0 0 7px #ff414100}}
 @media(max-width:620px){.home-news-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-news-actions a{min-width:0;min-height:72px;padding:12px 10px;font-size:15px;line-height:1.25;overflow-wrap:normal;word-break:normal;white-space:normal}.tv-action-cards a{min-height:82px;padding:14px 10px;font-size:15px}.tv-action-cards a span{flex:0 0 auto}.home-news-destinations{grid-template-columns:repeat(2,minmax(0,1fr))}.home-news-destinations a{min-height:72px;padding:12px 10px;font-size:14px}.home-news-section{padding:34px 0 40px}.home-news-ticker{min-height:50px;margin-bottom:24px}.home-news-ticker-label{padding:0 11px;font-size:10px}.home-news-ticker-item{padding:0 17px;font-size:12px}.home-news-preview-item{padding:13px 14px;font-size:15px}.home-news-actions{gap:10px}.home-news-actions a{min-height:68px;padding:12px 9px;font-size:14px;border-radius:13px}}
 @media(prefers-reduced-motion:reduce){.home-news-ticker-track{animation:none;white-space:normal;flex-wrap:wrap;width:100%;padding:5px 0}.home-news-ticker-window{overflow:auto}.home-news-live-dot{animation:none}}
-</style></head><body><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
+</style>
+<style id="mobile-layout-integrity-fix">
+/* Mobile layout integrity: prevent desktop grids and fixed-width children from being clipped. */
+@media (max-width: 850px) {
+  html, body { max-width:100%; overflow-x:hidden; }
+  .wrap, main, section, article, .support-campaign, .advertise { min-width:0; max-width:100%; }
+  .support-options-grid,
+  .ad-stats,
+  .ad-grid,
+  .ad-full,
+  .ad-policy .ethics-list,
+  .ai-ad-package,
+  .ai-ad-samples,
+  .vision-grid,
+  .roadmap-grid,
+  .founder-grid,
+  .ethics-grid,
+  .framework-grid,
+  .contact-grid,
+  .social-grid,
+  .network-grid,
+  .anchor-grid,
+  .schedule-grid,
+  .pillars {
+    grid-template-columns:minmax(0,1fr) !important;
+    min-width:0;
+    width:100%;
+    max-width:100%;
+  }
+  .support-options-grid > *,
+  .ad-stats > *,
+  .ad-grid > *,
+  .ad-full > *,
+  .ad-policy .ethics-list > *,
+  .ai-ad-package > *,
+  .ai-ad-samples > *,
+  .vision-grid > *,
+  .roadmap-grid > *,
+  .founder-grid > *,
+  .ethics-grid > *,
+  .framework-grid > *,
+  .contact-grid > *,
+  .social-grid > *,
+  .network-grid > *,
+  .anchor-grid > *,
+  .schedule-grid > *,
+  .pillars > * {
+    min-width:0;
+    max-width:100%;
+  }
+  .support-options-card,
+  .ad-card,
+  .ad-stat,
+  .ad-policy,
+  .ai-ad-package,
+  .ai-ad-sample,
+  .founder-card,
+  .framework-card {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  .ad-policy .ethics-list div { min-width:0; }
+  .ad-card h3, .ad-card p, .ad-policy p,
+  .support-options-card p, .support-options-card strong {
+    overflow-wrap:anywhere;
+  }
+  .ad-full { margin-left:0; margin-right:0; }
+}
+@media (max-width: 560px) {
+  .support-options-card { padding:20px 17px; }
+  .ad-card, .ad-policy, .ad-full > div { padding:20px 17px; }
+  .ad-stats { gap:12px; }
+  .featurebar .wrap { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .feature { min-width:0; }
+  .home-news-destinations { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .tv-action-cards { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+</style>
+</head><body><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
   <div class="tv-wrap">
     <div class="tv-head">
       <div>
