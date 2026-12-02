@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Brahmins TV | Section</title>
+<style>
+html{scroll-behavior:smooth}body{margin:0;background:#100719;color:#fff;font-family:'DM Sans',Arial,sans-serif}
+.detail-top{position:sticky;top:0;z-index:100;background:#0b0610;border-bottom:1px solid #f6c94e55;padding:10px max(18px,calc((100% - 1240px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.detail-top a{color:#f6c94e;font-weight:800;text-decoration:none}
+.detail-top .back{border:1px solid #f6c94e88;border-radius:999px;padding:8px 15px;color:#fff}
+#detailContent>section,#detailContent>.site-map{min-height:calc(100svh - 64px);padding-top:clamp(28px,5vh,60px);padding-bottom:60px;box-sizing:border-box}
+#detailContent .wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+.detail-loading{padding:80px 20px;text-align:center;color:#f6c94e}
+.detail-error{padding:60px 20px;text-align:center;color:#fff}
+@media(max-width:700px){.detail-top{padding:10px 16px}#detailContent>section,#detailContent>.site-map{min-height:calc(100svh - 58px);padding-top:26px;padding-bottom:44px}}
+</style>
+</head>
+<body>
+<div class="detail-top"><a href="/" aria-label="Brahmins TV home">Brahmins TV</a><a class="back" id="backHome" href="/">← Back to Brahmins TV</a></div>
+<main id="detailContent"><div class="detail-loading">Loading section…</div></main>
+<script>
+(function(){
+ const params=new URLSearchParams(location.search),id=params.get('section')||'';
+ const titles={'tv-stage':'Brahmins TV Channel','vision':'About Brahmins TV','support-brahmins-tv':'Support Us','fund-request':'Fund Request','advertise':'Advertise','founders':'Be a Founder','news':'News','watch-videos':'Video Library','network':'Network','listings':'Listings','contact':'Contact','social':'Follow Us','site-map':'Sitemap'};
+ const allowed=Object.keys(titles);
+ if(!allowed.includes(id)){document.getElementById('detailContent').innerHTML='<div class="detail-error">Section not found. <a href="/">Return home</a>.</div>';return;}
+ document.title=titles[id]+' | Brahmins TV';
+ document.getElementById('backHome').href='/#'+id;
+ fetch('/index.html',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Unable to load the main page');return r.text()}).then(html=>{
+   const doc=new DOMParser().parseFromString(html,'text/html');
+   doc.querySelectorAll('head style').forEach(node=>document.head.appendChild(node.cloneNode(true)));
+   doc.querySelectorAll('head link[rel="stylesheet"]').forEach(node=>{const link=node.cloneNode(true);if(![...document.head.querySelectorAll('link[rel="stylesheet"]')].some(x=>x.href===link.href))document.head.appendChild(link)});
+   const main=doc.querySelector('main'),source=id==='site-map'?doc.querySelector('#site-map'):doc.getElementById(id);
+   if(!source)throw new Error('The requested section is not available.');
+   const content=document.getElementById('detailContent');content.innerHTML='';
+   const clone=source.cloneNode(true);clone.classList.remove('landing-screen','section-preview-collapsed','section-preview-expanded');
+   clone.querySelectorAll('.section-preview-toggle-wrap').forEach(x=>x.remove());
+   clone.style.display='';
+   content.appendChild(clone);
+   if(id==='news'){
+     ['first-bulletin','news-anchors'].forEach(extraId=>{const extra=doc.getElementById(extraId);if(extra)content.appendChild(extra.cloneNode(true))});
+   }
+   if(id==='tv-stage'){
+     ['tv-player.js?v=20261118-shuffle-v1','tv-home-toggle.js?v=20261117-mobilehero1'].forEach(src=>{const script=document.createElement('script');script.src='/'+src;script.defer=true;document.body.appendChild(script)});
+   }
+   if(id==='news'){
+     ['https://www.brahminstv.com/flash-news-v2.js?v=20261120-tvwindow1','https://www.brahminstv.com/home-news-preview.js?v=20261122-news-preview1'].forEach(src=>{const script=document.createElement('script');script.src=src;script.defer=true;document.body.appendChild(script)});
+   }
+   content.querySelectorAll('a[href^="#"]').forEach(a=>{
+     const href=a.getAttribute('href');
+     if(href==='#founders'&&id==='founders'){a.addEventListener('click',e=>{e.preventDefault();const modal=doc.getElementById('interestModal');if(modal){const copy=modal.cloneNode(true);copy.style.display='flex';copy.classList.add('open');document.body.appendChild(copy);copy.querySelector('.close')?.addEventListener('click',()=>copy.remove())}});return;}
+     if(href.length>1&&!content.querySelector(href)){a.href='/'+href;}
+   });
+   const nav=doc.querySelector('header');if(nav){const header=nav.cloneNode(true);header.querySelectorAll('a[href^="#"]').forEach(a=>a.href='/'+a.getAttribute('href'));document.body.insertBefore(header,document.querySelector('.detail-top'));}
+   content.querySelectorAll('section').forEach(sec=>{sec.classList.remove('landing-screen','section-preview-collapsed','section-preview-expanded');sec.style.maxHeight='none';sec.style.overflow='visible'});
+ }).catch(err=>{document.getElementById('detailContent').innerHTML='<div class="detail-error">'+err.message+' <a href="/">Return home</a>.</div>'});
+})();
+</script>
+</body>
+</html>
