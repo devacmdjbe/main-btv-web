@@ -53,8 +53,8 @@ html{scroll-behavior:smooth}body{margin:0;background:#100719;color:#fff;font-fam
      if(href==='#founders'&&id==='founders'){a.addEventListener('click',e=>{e.preventDefault();const modal=doc.getElementById('interestModal');if(modal){const copy=modal.cloneNode(true);copy.style.display='flex';copy.classList.add('open');document.body.appendChild(copy);copy.querySelector('.close')?.addEventListener('click',()=>copy.remove())}});return;}
      if(href.length>1&&!content.querySelector(href)){a.href='/'+href;}
    });
-   const nav=doc.querySelector('header');if(nav){const header=nav.cloneNode(true);header.querySelectorAll('a[href^="#"]').forEach(a=>a.href='/'+a.getAttribute('href'));document.body.insertBefore(header,document.querySelector('.detail-top'));}
-   content.querySelectorAll('section').forEach(sec=>{sec.classList.remove('landing-screen','section-preview-collapsed','section-preview-expanded');sec.style.maxHeight='none';sec.style.overflow='visible'});
+   
+   content.querySelectorAll('section').forEach(sec=>{sec.classList.remove('landing-screen','section-preview-collapsed','section-preview-expanded');sec.style.maxHeight='none';sec.style.overflow='visible'});\n   const detailFix=document.createElement('style');detailFix.textContent='#detailContent>section,#detailContent>.site-map{height:auto!important;min-height:calc(100svh - 64px);max-height:none!important;overflow:visible!important;padding-top:clamp(28px,5vh,60px)!important;padding-bottom:60px!important}#detailContent .section-preview-toggle-wrap{display:none!important}#detailContent .framework{display:block!important}';document.head.appendChild(detailFix);
  }).catch(err=>{document.getElementById('detailContent').innerHTML='<div class="detail-error">'+err.message+' <a href="/">Return home</a>.</div>'});
 })();
 </script>
