@@ -1445,4 +1445,35 @@ main>section.landing-screen.section-preview-collapsed:after,
  window.addEventListener('resize',syncHeader);
  syncHeader();
 })();
+</script><script id="news-destination-card-handler">
+(function(){
+ document.addEventListener('click',function(e){
+   const card=e.target.closest('[data-open-news-section]');
+   if(!card)return;
+   e.preventDefault();
+   const id=card.getAttribute('data-open-news-section');
+   const section=document.getElementById(id);
+   if(!section)return;
+   section.dataset.newsHidden='0';
+   section.style.display='';
+   section.classList.add('landing-screen','section-preview-collapsed');
+   if(!section.dataset.newsLandingButton){
+     section.dataset.newsLandingButton='1';
+     const wrap=document.createElement('div');wrap.className='section-preview-toggle-wrap';
+     const button=document.createElement('button');button.type='button';button.className='section-preview-toggle';button.textContent='Show More';button.setAttribute('aria-expanded','false');
+     button.addEventListener('click',function(){
+       const expanded=section.classList.toggle('section-preview-expanded');
+       section.classList.toggle('section-preview-collapsed',!expanded);
+       button.textContent=expanded?'Show Less':'Show More';
+       button.setAttribute('aria-expanded',String(expanded));
+     });
+     wrap.appendChild(button);section.appendChild(wrap);
+   }
+   history.pushState(null,'','#'+id);
+   const header=document.querySelector('header');
+   const offset=header?header.getBoundingClientRect().height:0;
+   const top=section.getBoundingClientRect().top+window.scrollY-offset;
+   window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+ });
+})();
 </script></body></html>
