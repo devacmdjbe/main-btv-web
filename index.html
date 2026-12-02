@@ -980,6 +980,51 @@ main>section.landing-screen.section-preview-collapsed:after,
 @media(max-width:900px){#tv-stage .tv-action-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:560px){#tv-stage .tv-action-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:0 10px!important;gap:9px!important}}
 </style>
+
+<style id="tv-side-quick-actions-layout">
+/* Desktop: keep the six shortcuts visible beside the channel, three on each side. */
+@media(min-width:1100px){
+ #tv-stage.tv-stage{overflow:visible!important}
+ #tv-stage .tv-wrap{position:relative!important;width:100%!important;max-width:none!important}
+ #tv-stage .tv-grid{width:100%!important;max-width:none!important}
+ #tv-stage .tv-panel{
+   width:min(68vw,1200px,calc((100svh - 165px)*16/9))!important;
+   max-width:none!important;margin:0 auto!important
+ }
+ #tv-stage .tv-action-cards{
+   position:absolute!important;z-index:5!important;top:50%!important;
+   left:14px!important;right:14px!important;transform:translateY(-50%)!important;
+   display:grid!important;grid-template-columns:190px 190px!important;
+   grid-template-rows:repeat(3,minmax(66px,auto))!important;
+   grid-auto-flow:column!important;justify-content:space-between!important;
+   align-items:center!important;gap:12px!important;
+   width:auto!important;max-width:none!important;margin:0!important;padding:0!important
+ }
+ #tv-stage .tv-action-cards>a{
+   display:flex!important;align-items:center!important;justify-content:center!important;
+   min-width:0!important;min-height:66px!important;height:auto!important;
+   box-sizing:border-box!important;padding:12px 10px!important;
+   border:1px solid #f6c94e99!important;border-radius:13px!important;
+   background:linear-gradient(145deg,#3b1453,#170b23)!important;
+   color:#ffe08a!important;text-align:center!important;
+   font:800 13px/1.25 'DM Sans',Arial,sans-serif!important;
+   white-space:normal!important;overflow-wrap:anywhere!important;
+   box-shadow:0 8px 22px #0007!important
+ }
+ #tv-stage .tv-action-cards>a:hover{background:linear-gradient(145deg,#5b2378,#241034)!important;transform:translateY(-2px)}
+}
+@media(max-width:1099px){
+ #tv-stage .tv-action-cards{
+   position:relative!important;inset:auto!important;transform:none!important;
+   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+   grid-auto-flow:row!important;width:100%!important;margin:14px auto 0!important;
+   padding:0 12px!important;box-sizing:border-box!important
+ }
+}
+@media(max-width:650px){
+ #tv-stage .tv-action-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:0 10px!important}
+}
+</style>
 </head><body><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
   <div class="tv-wrap">
     <div class="tv-head">
