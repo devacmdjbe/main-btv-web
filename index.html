@@ -1199,32 +1199,23 @@ main>section[id].btv-preview-collapsed:after,
 }
 </style>
 <script id="btv-full-destination-actions">
+/* Restore the original continuous scrolling page: no viewport previews or See More links. */
 (function(){
- const destinations=['news','support-brahmins-tv','watch-videos','advertise','founders','listings'];
- const header=document.querySelector('header');
- function syncHeader(){document.documentElement.style.setProperty('--btv-head-h',Math.ceil(header?header.getBoundingClientRect().height:74)+'px')}
- function applyPreviews(){
-  syncHeader();
-  ['first-bulletin','news-anchors'].forEach(id=>{const extra=document.getElementById(id);if(extra)extra.classList.add('homepage-news-extra-hidden')});
-  destinations.forEach(id=>{
-   const section=document.getElementById(id);if(!section)return;
-   section.classList.add('btv-preview-collapsed');
-   if(section.dataset.btvPreviewReady==='1')return;
-   section.dataset.btvPreviewReady='1';
-   const computed=getComputedStyle(section);
-   const dark=['tv-stage','founders','social','site-map'].includes(id);const fade=dark?'#21102c':'#fff4e8';
-   section.style.setProperty('--btv-preview-fade',fade);
-   const wrap=document.createElement('div');wrap.className='btv-see-more-wrap';
-   const link=document.createElement('a');link.className='btv-see-more';
-   link.href='/section.html?section='+encodeURIComponent(id);
-   link.target='_blank';link.rel='noopener noreferrer';link.textContent='See More';
-   link.setAttribute('aria-label','See more about '+id.replace(/-/g,' '));
-   wrap.appendChild(link);section.appendChild(wrap);
+ function restoreFullPage(){
+  document.querySelectorAll('main>section[id],#site-map').forEach(section=>{
+   section.classList.remove('btv-preview-collapsed','section-preview-collapsed','section-preview-expanded');
+   section.querySelectorAll('.btv-see-more-wrap,.section-preview-toggle-wrap').forEach(el=>el.remove());
+   section.style.removeProperty('--btv-preview-fade');
+   section.style.removeProperty('height');
+   section.style.removeProperty('min-height');
+   section.style.removeProperty('max-height');
+   section.style.removeProperty('overflow');
   });
+  document.querySelectorAll('.homepage-news-extra-hidden').forEach(el=>el.classList.remove('homepage-news-extra-hidden'));
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyPreviews,{once:true});else applyPreviews();
- window.addEventListener('load',applyPreviews,{once:true});
- window.addEventListener('resize',syncHeader);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreFullPage,{once:true});
+ else restoreFullPage();
+ window.addEventListener('load',restoreFullPage,{once:true});
 })();
 </script>
 
@@ -1371,6 +1362,28 @@ main>section[id].btv-preview-collapsed:after,
   #vision .md-profile-link{padding:16px!important}
   #vision .md-profile-link>strong{font-size:16px!important}
 }
+</style>
+
+
+<style id="restore-natural-page-scrolling">
+/* No collapsed one-screen section previews or See More controls anywhere. */
+main>section[id],#site-map{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ overflow:visible!important;
+}
+main>section[id].btv-preview-collapsed,
+main>section[id].section-preview-collapsed,
+main>section[id].section-preview-expanded,
+#site-map.btv-preview-collapsed{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ overflow:visible!important;
+}
+main>section[id].btv-preview-collapsed:after,
+#site-map.btv-preview-collapsed:after,
+.btv-see-more-wrap,.section-preview-toggle-wrap{
+ display:none!important;content:none!important;
+}
+.homepage-news-extra-hidden{display:revert!important}
 </style>
 
 </head><body><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
