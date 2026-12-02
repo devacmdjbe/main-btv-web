@@ -922,6 +922,21 @@ main>section.landing-screen.section-preview-collapsed:after,
 @media(max-width:560px){
  main>section.landing-screen.section-preview-expanded,#site-map.landing-screen.section-preview-expanded{padding:34px 0 58px!important}
 }
+
+/* News landing: four colourful action cards; detailed destinations open on demand. */
+#news .news-landing-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:24px}
+#news .news-landing-cards>a{display:flex;flex-direction:column;justify-content:space-between;gap:9px;min-width:0;min-height:150px;padding:18px;border-radius:16px;color:#fff;text-decoration:none;box-shadow:0 10px 26px #21103922;border:1px solid #ffffff70;transition:transform .18s ease,box-shadow .18s ease}
+#news .news-landing-cards>a:hover{transform:translateY(-3px);box-shadow:0 14px 30px #21103933}
+#news .news-landing-cards b{font:800 18px/1.2 'DM Sans',Arial,sans-serif}
+#news .news-landing-cards span{font-size:13px;line-height:1.4;color:#fff}
+#news .news-landing-cards strong{font-size:12px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+#news .news-card-top50{background:linear-gradient(135deg,#42105f,#7d2ca3)}
+#news .news-card-archive{background:linear-gradient(135deg,#075985,#147d9b)}
+#news .news-card-bulletin{background:linear-gradient(135deg,#a53b25,#e07832)}
+#news .news-card-anchors{background:linear-gradient(135deg,#176b48,#27a47a)}
+#first-bulletin[data-news-hidden="1"],#news-anchors[data-news-hidden="1"]{display:none!important}
+@media(max-width:850px){#news .news-landing-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#news .news-landing-cards>a{min-height:130px}}
+@media(max-width:560px){#news .news-landing-cards>a{padding:13px;min-height:120px}#news .news-landing-cards b{font-size:15px}#news .news-landing-cards span{font-size:12px}}
 </style></head><body><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
   <div class="tv-wrap">
     <div class="tv-head">
@@ -962,7 +977,7 @@ main>section.landing-screen.section-preview-collapsed:after,
     
     <div class="home-news-actions tv-action-cards" aria-label="Brahmins TV quick actions"><a href="#support-brahmins-tv">Support Us</a><a href="#advertise">Advertise</a><a href="#founders" class="interest">Be a Founding Member</a><a href="https://funderspro.in" target="_blank" rel="noopener noreferrer">Fund Request</a><a href="#news">News</a><a href="#network">Network</a></div><p class="tv-footnote">Brahmins TV videos play in a single full-width player. The next channel video is selected randomly when playback finishes. Flash News remains available in the fixed ticker at the bottom.</p>
   </div>
-</section></main><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main><section class="hero"><div class="wrap"><div><div class="eyebrow">NEWS &nbsp;|&nbsp; CULTURE &nbsp;|&nbsp; HERITAGE &nbsp;|&nbsp; PEOPLE</div><h1>Brahmins TV<br><em>Brahmins TV&nbsp; | &nbsp;Unbowed. Unafraid.&nbsp; | &nbsp;Brahmins TV</em></h1><div class="hero-md-message hero-md-message-primary"><p>FROM THE MD &amp; CHIEF EDITOR</p><blockquote>“Time to start a new TV channel — but start it with discipline, credibility and patience. Build the audience first, grow the programming steadily and scale the network as collective capability and resources allow.”</blockquote><strong>Devarajan N.R. (NRD)</strong><span>MD &amp; Chief Editor · Brahmins TV</span></div></div><div class="hero-panel"><iframe class="hero-video" src="https://www.youtube-nocookie.com/embed/nSRYpznBAtM?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=nSRYpznBAtM&amp;controls=1&amp;rel=0&amp;playsinline=1" title="Brahmins TV homepage hero video" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></section><section class="vision" id="vision"><div class="wrap vision-grid"><div><p style="color:#5d2690;font-weight:800;letter-spacing:.15em;font-size:11px">ABOUT BRAHMINS TV</p><h2>A credible media platform for people who want to be heard.</h2></div><div><p class="lead" style="color:#4f4655">Brahmins TV is being developed as a digital-first media network, beginning online and growing progressively towards television and OTT.</p><p style="color:#6a6070">The initiative is focused on <strong>Brahmin • General Castes (GC) • EWS • Middle-class • Tax-paying community</strong>, while aiming to serve a wider public through responsible journalism, useful information, culture, heritage, entertainment and community-focused programming.</p><div class="md-profile-link" style="margin-top:22px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#f2e8ff,#fff5d9);border:1px solid #dcc5ed"><strong style="display:block;color:#35104f;font-size:17px">Meet Our MD &amp; Chief Editor — Devarajan N.R. (NRD)</strong><p style="margin:7px 0 14px;color:#51445c;font-size:14px">Learn more about the Chairman’s business experience, leadership and vision for the SaiDev Group ecosystem.</p><a href="https://saidevgroup-com.devarajan-jupiter.workers.dev/chairman" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;background:#35104f;color:#fff;border:1px solid #f6c94e;border-radius:999px;padding:11px 16px;font-weight:800;font-size:13px">Read the Chairman’s Profile </a></div></div></div></section><section class="support-campaign" id="support-brahmins-tv">
+</section></main><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main><section class="hero"><div class="wrap"><div><div class="eyebrow">NEWS &nbsp;|&nbsp; CULTURE &nbsp;|&nbsp; HERITAGE &nbsp;|&nbsp; PEOPLE</div><h1>Brahmins TV<br><em>Brahmins TV&nbsp; | &nbsp;Unbowed. Unafraid.&nbsp; | &nbsp;Brahmins TV</em></h1><div class="hero-md-message hero-md-message-primary"><p>FROM THE MD &amp; CHIEF EDITOR</p><blockquote>“Time to start a new TV channel — but start it with discipline, credibility and patience. Build the audience first, grow the programming steadily and scale the network as collective capability and resources allow.”</blockquote><strong>Devarajan N.R. (NRD)</strong><span>MD &amp; Chief Editor · Brahmins TV</span></div></div><div class="hero-panel"><iframe class="hero-video" src="https://www.youtube-nocookie.com/embed/nSRYpznBAtM?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=nSRYpznBAtM&amp;controls=1&amp;rel=0&amp;playsinline=1" title="Brahmins TV homepage hero video" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></section><section class="vision" id="vision"><div class="wrap vision-grid"><div><p style="color:#5d2690;font-weight:800;letter-spacing:.15em;font-size:11px">ABOUT BRAHMINS TV</p><h2>A credible media platform for people who want to be heard.</h2></div><div><p class="lead" style="color:#4f4655">Brahmins TV is being developed as a digital-first media network, beginning online and growing progressively towards television and OTT.</p><p style="color:#6a6070">The initiative is focused on <strong>Brahmin • General Castes (GC) • EWS • Middle-class • Tax-paying community</strong>, while aiming to serve a wider public through responsible journalism, useful information, culture, heritage, entertainment and community-focused programming.</p><div class="md-profile-link" style="margin-top:22px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#f2e8ff,#fff5d9);border:1px solid #dcc5ed"><strong style="display:block;color:#35104f;font-size:17px">Meet Our MD &amp; Chief Editor — Devarajan N.R. (NRD)</strong><p style="margin:7px 0 14px;color:#51445c;font-size:14px">Learn more about the Chairman’s business experience, leadership and vision for the SaiDev Group ecosystem.</p><a href="https://saidevgroup-com.devarajan-jupiter.workers.dev/chairman" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;background:#35104f;color:#fff;border:1px solid #f6c94e;border-radius:999px;padding:11px 16px;font-weight:800;font-size:13px">Read the Chairman’s Profile </a></div></div></div></section><section class="support-campaign" id="support-brahmins-tv">
   <div class="wrap">
     <p class="support-campaign-eyebrow">SUPPORT BRAHMINS TV</p>
     <h2>Every form of support helps us grow.</h2>
@@ -1166,9 +1181,11 @@ main>section.landing-screen.section-preview-collapsed:after,
       <div class="home-news-preview-list" id="homeNewsPreviewList" aria-live="polite">
         <div class="home-news-preview-item">Loading the latest News Shots…</div>
       </div>
-      <div class="home-news-actions home-news-destinations" aria-label="News destinations">
-        <a href="https://www.brahminstv.com/flash-news/">News Shots Top 50 <span aria-hidden="true"></span></a>
-        <a href="https://www.brahminstv.com/news-shots/">News Shots Archive <span aria-hidden="true"></span></a>
+      <div class="home-news-actions home-news-destinations news-landing-cards" aria-label="Explore Brahmins TV news">
+        <a class="news-card-top50" href="https://www.brahminstv.com/flash-news/" target="_blank" rel="noopener noreferrer"><b>News Shots Top 50</b><span>Latest breaking headlines</span><strong>View Top 50 ↗</strong></a>
+        <a class="news-card-archive" href="https://www.brahminstv.com/news-shots/" target="_blank" rel="noopener noreferrer"><b>News Shots Archive</b><span>Browse the full news archive</span><strong>Explore Archive ↗</strong></a>
+        <a class="news-card-bulletin" href="#first-bulletin" data-open-news-section="first-bulletin"><b>Weekly News Bulletin</b><span>Watch our trial bulletin editions</span><strong>Watch Bulletin ↓</strong></a>
+        <a class="news-card-anchors" href="#news-anchors" data-open-news-section="news-anchors"><b>Meet Our News Anchors</b><span>Meet the presenters of Brahmins TV</span><strong>Meet the Anchors ↓</strong></a>
       </div>
     </div>
   </div>
@@ -1342,6 +1359,10 @@ main>section.landing-screen.section-preview-collapsed:after,
    if(header)document.documentElement.style.setProperty('--site-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
  }
  function addLandingScreens(){
+   ['first-bulletin','news-anchors'].forEach(id=>{
+     const extra=document.getElementById(id);
+     if(extra&&!extra.dataset.newsHiddenReady){extra.dataset.newsHiddenReady='1';extra.dataset.newsHidden='1';}
+   });
    syncHeaderHeight();
    landingIds.forEach(id=>{
      const section=document.getElementById(id);
@@ -1371,7 +1392,7 @@ main>section.landing-screen.section-preview-collapsed:after,
  window.addEventListener('load',()=>setTimeout(addLandingScreens,700),{once:true});
  window.addEventListener('resize',syncHeaderHeight);
 })();
-</script></script><script id="landing-screen-menu-navigation">
+</script><script id="landing-screen-menu-navigation">
 (function(){
  const nav=document.querySelector('header .links');
  const header=document.querySelector('header');
@@ -1386,6 +1407,7 @@ main>section.landing-screen.section-preview-collapsed:after,
    const link=e.target.closest('a[href^="#"]');
    if(!link)return;
    const raw=link.getAttribute('href');
+   if(raw==='#tv-stage'||raw==='#top'){e.preventDefault();history.pushState(null,'','#tv-stage');window.scrollTo({top:0,behavior:'smooth'});nav.classList.remove('open');return;}
    let id;try{id=decodeURIComponent(raw.slice(1))}catch(_){id=raw.slice(1)}
    const target=document.getElementById(id);
    if(!target)return;
@@ -1401,6 +1423,28 @@ main>section.landing-screen.section-preview-collapsed:after,
    if(!location.hash)return;
    let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(_){id=location.hash.slice(1)}
    const target=document.getElementById(id);if(target)align(target,'auto');
+ });
+ document.addEventListener('click',function(e){
+   const card=e.target.closest('[data-open-news-section]');
+   if(!card)return;
+   const id=card.getAttribute('data-open-news-section');
+   const target=document.getElementById(id);
+   if(!target)return;
+   e.preventDefault();
+   target.dataset.newsHidden='0';
+   target.style.display='';
+   target.classList.add('landing-screen','section-preview-collapsed');
+   if(!target.dataset.newsLandingButton){
+     target.dataset.newsLandingButton='1';
+     const wrap=document.createElement('div');wrap.className='section-preview-toggle-wrap';
+     const btn=document.createElement('button');btn.type='button';btn.className='section-preview-toggle';btn.textContent='Show More';
+     btn.addEventListener('click',()=>{const expanded=target.classList.toggle('section-preview-expanded');target.classList.toggle('section-preview-collapsed',!expanded);btn.textContent=expanded?'Show Less':'Show More';});
+     wrap.appendChild(btn);target.appendChild(wrap);
+   }
+   history.pushState(null,'','#'+id);
+   syncHeaderHeight();
+   const top=target.getBoundingClientRect().top+window.scrollY-(header?header.getBoundingClientRect().height:0);
+   window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
  });
  window.addEventListener('resize',syncHeader);
  syncHeader();
