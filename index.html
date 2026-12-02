@@ -796,180 +796,6 @@ main section:not(.hero):not(.tv-stage) .section-head h2:after,main section:not(.
 .site-map-grid a{font-size:13px!important;line-height:1.5!important}
 @media(max-width:850px){#social .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#social .social-support-grid{grid-template-columns:1fr!important}}
 @media(max-width:560px){#social .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#social .social-support-grid{grid-template-columns:1fr!important}}
-</style><style id="one-screen-section-previews">
-#watch-videos{scroll-margin-top:115px!important}
-main>section.section-preview-collapsed{position:relative!important;box-sizing:border-box!important;max-height:calc(100svh - 110px)!important;overflow:hidden!important;padding-bottom:112px!important}
-main>section.section-preview-collapsed:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:118px;pointer-events:none;background:linear-gradient(180deg,transparent,var(--preview-fade,#160b20) 58%)}
-main>section.section-preview-collapsed .section-preview-toggle-wrap{position:absolute;z-index:3;left:0;right:0;bottom:20px;display:flex;justify-content:center;pointer-events:none}
-.section-preview-toggle{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 23px;border:1px solid #f6c94e;border-radius:999px;background:linear-gradient(135deg,#f6c94e,#ffe6a0);color:#251407;font:800 13px/1.2 'DM Sans',Arial,sans-serif;box-shadow:0 8px 24px #0003;cursor:pointer}
-.section-preview-toggle:hover{transform:translateY(-1px);box-shadow:0 10px 26px #0004}
-main>section.section-preview-expanded{max-height:none!important;overflow:visible!important;padding-bottom:72px!important}
-main>section.section-preview-expanded:after{display:none!important}
-main>section.section-preview-expanded .section-preview-toggle-wrap{position:static;margin:26px auto 0}
-#social .social-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin-top:18px!important}
-#social .social-card-item{display:block!important;min-width:0}
-#social .social-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;min-height:112px!important;height:100%!important;box-sizing:border-box!important;padding:13px 15px!important;border:1px solid #ffffff30!important;border-radius:13px!important;box-shadow:0 6px 18px #0002}
-#social .social-card b{font-size:15px!important;color:#fff!important}
-#social .social-card span{font-size:11px!important;color:#fff!important;opacity:.9;margin:0 0 2px!important}
-#social .social-open-link{color:#fff!important;font-size:12px!important;font-weight:800!important;text-decoration:underline!important;text-underline-offset:3px}
-#social .social-copy-button{align-self:flex-start!important;margin-top:auto!important;padding:5px 10px!important;border-color:#ffffffa8!important;color:#fff!important;background:#0002!important;font-size:10px!important}
-#social .social-youtube .social-card{background:linear-gradient(135deg,#c62828,#7b1111)!important}
-#social .social-instagram .social-card{background:linear-gradient(135deg,#8e2de2,#e1306c,#f77737)!important}
-#social .social-facebook .social-card{background:linear-gradient(135deg,#1877f2,#124a9c)!important}
-#social .social-x .social-card{background:linear-gradient(135deg,#343434,#080808)!important}
-#social .social-linkedin .social-card{background:linear-gradient(135deg,#0a66c2,#064579)!important}
-#social .social-sharechat .social-card{background:linear-gradient(135deg,#e66b24,#a82f1c)!important}
-#social .social-support-cards{margin-top:14px!important}
-#social .social-support-cards h3{margin-bottom:9px!important;font-size:19px!important}
-#social .social-support-grid{gap:9px!important}
-#social .social-support-grid article{padding:10px 12px!important;min-height:72px!important}
-#social .social-support-grid b{font-size:13px!important;margin-bottom:3px!important}
-#social .social-support-grid p{font-size:11px!important;line-height:1.35!important}
-.powered-by-gennext{text-align:center;margin:20px auto 6px;color:#bdb2c7;font-size:13px;font-weight:700}
-.powered-by-gennext a{color:#f6c94e;text-decoration:none;font-weight:900}
-.powered-by-gennext a:hover{text-decoration:underline;color:#fff}
-@media(max-width:850px){#social .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#social .social-card{min-height:105px!important}#social .social-support-grid{grid-template-columns:1fr!important}}
-@media(max-width:560px){main>section.section-preview-collapsed{max-height:calc(100svh - 90px)!important;padding-bottom:100px!important}#social .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#social .social-card{min-height:100px!important;padding:10px!important}#social .social-support-grid{grid-template-columns:1fr!important}}
-
-/* 13 celebratory, viewport-fitted landing screens */
-/* Exact viewport fit: sticky header is the only top offset. */
-html{scroll-padding-top:var(--site-header-height)!important}
-main>section.landing-screen,#site-map.landing-screen{scroll-margin-top:var(--site-header-height)!important}
-main>section.landing-screen.section-preview-collapsed,#site-map.landing-screen.section-preview-collapsed{justify-content:safe center}
-#tv-stage.landing-screen>.tv-wrap{width:min(1240px,calc(100% - 40px));max-width:100%;margin-inline:auto;position:relative;z-index:1}
-#site-map.landing-screen{padding:0!important}
-#site-map.landing-screen .site-map-inner{width:min(var(--max),calc(100% - 44px));max-height:100%;overflow:hidden;margin:auto;position:relative;z-index:1}
-#site-map.landing-screen.section-preview-expanded .site-map-inner{max-height:none;overflow:visible}
-#site-map.landing-screen.section-preview-collapsed{height:calc(100svh - var(--site-header-height));min-height:calc(100svh - var(--site-header-height));max-height:calc(100svh - var(--site-header-height))!important;padding:0!important}
-#site-map.landing-screen .section-preview-toggle-wrap{position:absolute;z-index:4;left:0;right:0;bottom:18px;display:flex;justify-content:center}
-#site-map.landing-screen.section-preview-collapsed:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:115px;background:linear-gradient(180deg,transparent,#11102b 70%);pointer-events:none}
-#site-map.landing-screen.section-preview-expanded{height:auto;min-height:calc(100svh - var(--site-header-height));max-height:none!important;padding:34px 0 46px!important}
-#site-map.landing-screen.section-preview-expanded:after{display:none}
-.footer{padding-top:0!important}
-
-:root{--site-header-height:74px}
-html{scroll-padding-top:calc(var(--site-header-height) + 12px)}
-header{z-index:100}
-main>section.landing-screen,
-#site-map.landing-screen{
-  min-height:calc(100svh - var(--site-header-height));
-  scroll-margin-top:calc(var(--site-header-height) + 12px)!important;
-  position:relative;
-  isolation:isolate;
-  display:flex;
-  align-items:center;
-  overflow:hidden;
-  padding:clamp(30px,5vh,58px) 0;
-}
-main>section.landing-screen>.wrap,
-#site-map.landing-screen>.wrap{
-  width:min(var(--max),calc(100% - 44px));
-  margin-inline:auto;
-  position:relative;
-  z-index:1;
-}
-main>section.landing-screen h2,
-#site-map.landing-screen h3{ text-wrap:balance }
-#tv-stage.landing-screen{background:radial-gradient(circle at 78% 20%,#7c3aed 0,#38105b 38%,#11051f 78%);color:#fff}
-#vision.landing-screen{background:radial-gradient(circle at 88% 12%,#b7f4e7 0,transparent 34%),linear-gradient(125deg,#e9fbf7 0%,#f5f0ff 52%,#fff0e8 100%)}
-#vision.landing-screen:before,#network.landing-screen:before,#listings.landing-screen:before,#contact.landing-screen:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 85%,#ffffffb0 0,transparent 30%)}
-#support-brahmins-tv.landing-screen{background:radial-gradient(circle at 85% 18%,#9d4edd 0,transparent 32%),linear-gradient(125deg,#210b3d,#45105f 55%,#751c69);color:#fff}
-#advertise.landing-screen{background:radial-gradient(circle at 88% 10%,#d5f6ff 0,transparent 32%),linear-gradient(125deg,#e8f7ff,#f1edff 55%,#fff3df)}
-#founders.landing-screen{background:radial-gradient(circle at 82% 15%,#ff9f9f 0,transparent 35%),linear-gradient(125deg,#59133f,#92265f 54%,#35104f);color:#fff}
-#fund-request.landing-screen{background:radial-gradient(circle at 85% 15%,#fff0a8 0,transparent 36%),linear-gradient(125deg,#fff3d0,#ffd8b5 55%,#ffe7ec);color:#35152d}
-#news.landing-screen{background:radial-gradient(circle at 90% 15%,#b9f5f1 0,transparent 34%),linear-gradient(125deg,#e6fbff,#f1f3ff 58%,#fff4e6)}
-#watch-videos.landing-screen{background:radial-gradient(circle at 85% 12%,#e7c7ff 0,transparent 34%),linear-gradient(125deg,#f4eaff,#fff3f8 54%,#fff6df)}
-#network.landing-screen{background:radial-gradient(circle at 88% 12%,#baf4ce 0,transparent 34%),linear-gradient(125deg,#e9fff0,#e8f8ff 55%,#f5f0ff)}
-#listings.landing-screen{background:radial-gradient(circle at 90% 12%,#ffd7b8 0,transparent 34%),linear-gradient(125deg,#fff1e4,#fff8e8 54%,#fbeaff)}
-#contact.landing-screen{background:radial-gradient(circle at 90% 12%,#c5e6ff 0,transparent 34%),linear-gradient(125deg,#eaf5ff,#e9e9ff 55%,#f7efff)}
-#social.landing-screen{background:radial-gradient(circle at 85% 12%,#287d8d 0,transparent 34%),linear-gradient(125deg,#081d3c,#123f62 52%,#35104f);color:#fff}
-#site-map.landing-screen{background:radial-gradient(circle at 82% 12%,#56317c 0,transparent 34%),linear-gradient(125deg,#090d25,#17143b 55%,#301047);color:#fff}
-#fund-request .fund-request-landing-inner{max-width:1000px;text-align:center}
-.fund-request-eyebrow{font-size:12px;font-weight:900;letter-spacing:.18em;color:#9b4a16}
-#fund-request h2{font:800 clamp(34px,5vw,58px)/1.08 'Playfair Display',serif;color:#37162e;margin:10px auto 18px;max-width:900px}
-#fund-request p:not(.fund-request-eyebrow){font-size:clamp(16px,1.5vw,20px);color:#654454;max-width:700px;margin:0 auto 24px}
-.fund-request-landing-cta{display:inline-flex;gap:12px;align-items:center;padding:15px 25px;border-radius:999px;background:linear-gradient(135deg,#6c2478,#35104f);color:#fff;font-weight:900;box-shadow:0 8px 24px #5a164533;border:1px solid #fff8}
-main>section.landing-screen.section-preview-collapsed,
-#site-map.landing-screen.section-preview-collapsed{
-  height:calc(100svh - var(--site-header-height));
-  min-height:calc(100svh - var(--site-header-height));
-  max-height:calc(100svh - var(--site-header-height))!important;
-  padding:clamp(24px,4vh,46px) 0 104px!important;
-  justify-content:center;
-}
-main>section.landing-screen.section-preview-collapsed>.wrap,
-#site-map.landing-screen.section-preview-collapsed>.wrap{
-  max-height:100%;
-  overflow:hidden;
-}
-main>section.landing-screen.section-preview-expanded,
-#site-map.landing-screen.section-preview-expanded{
-  height:auto;min-height:calc(100svh - var(--site-header-height));max-height:none!important;
-  display:block;overflow:visible;padding:58px 0 76px!important;
-}
-main>section.landing-screen.section-preview-expanded>.wrap,
-#site-map.landing-screen.section-preview-expanded>.wrap{max-height:none;overflow:visible}
-main>section.landing-screen.section-preview-collapsed:after,
-#site-map.landing-screen.section-preview-collapsed:after{height:110px;background:linear-gradient(180deg,transparent,var(--preview-fade,rgba(15,10,35,.96)) 70%)}
-#site-map.landing-screen.section-preview-collapsed{display:flex}
-#site-map.landing-screen.section-preview-collapsed>.site-map-grid{max-height:100%;overflow:hidden}
-#site-map.landing-screen.section-preview-expanded>.site-map-grid{max-height:none;overflow:visible}
-@media(max-width:850px){
- :root{--site-header-height:64px}
- main>section.landing-screen,#site-map.landing-screen{padding:26px 0}
- main>section.landing-screen.section-preview-collapsed,#site-map.landing-screen.section-preview-collapsed{padding:20px 0 96px!important}
-}
-@media(max-width:560px){
- main>section.landing-screen.section-preview-expanded,#site-map.landing-screen.section-preview-expanded{padding:34px 0 58px!important}
-}
-
-
-/* Responsive News cards: use the full content width on laptop and mobile. */
-#news .home-news-actions.news-landing-cards{
-  width:100%!important;
-  max-width:none!important;
-  box-sizing:border-box!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:16px!important;
-}
-#news .home-news-actions.news-landing-cards>a{
-  width:100%!important;
-  min-width:0!important;
-  min-height:142px!important;
-  box-sizing:border-box!important;
-  padding:20px!important;
-  text-align:left!important;
-  align-items:flex-start!important;
-}
-#news .home-news-actions.news-landing-cards>a b{font-size:clamp(16px,1.25vw,21px)!important;line-height:1.25!important}
-#news .home-news-actions.news-landing-cards>a span{font-size:14px!important;line-height:1.45!important}
-#news .home-news-actions.news-landing-cards>a strong{margin-top:auto!important;font-size:13px!important}
-@media(max-width:900px){
- #news .home-news-actions.news-landing-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
- #news .home-news-actions.news-landing-cards>a{min-height:132px!important;padding:16px!important}
-}
-@media(max-width:480px){
- #news .home-news-actions.news-landing-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
- #news .home-news-actions.news-landing-cards>a{min-height:122px!important;padding:12px!important}
- #news .home-news-actions.news-landing-cards>a b{font-size:15px!important}
- #news .home-news-actions.news-landing-cards>a span{font-size:12px!important}
- #news .home-news-actions.news-landing-cards>a strong{font-size:11px!important}
-}
-
-/* News landing: four colourful action cards; detailed destinations open on demand. */
-#news .news-landing-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:24px}
-#news .news-landing-cards>a{display:flex;flex-direction:column;justify-content:space-between;gap:9px;min-width:0;min-height:150px;padding:18px;border-radius:16px;color:#fff;text-decoration:none;box-shadow:0 10px 26px #21103922;border:1px solid #ffffff70;transition:transform .18s ease,box-shadow .18s ease}
-#news .news-landing-cards>a:hover{transform:translateY(-3px);box-shadow:0 14px 30px #21103933}
-#news .news-landing-cards b{font:800 18px/1.2 'DM Sans',Arial,sans-serif}
-#news .news-landing-cards span{font-size:13px;line-height:1.4;color:#fff}
-#news .news-landing-cards strong{font-size:12px;color:#fff;text-decoration:underline;text-underline-offset:3px}
-#news .news-card-top50{background:linear-gradient(135deg,#42105f,#7d2ca3)}
-#news .news-card-archive{background:linear-gradient(135deg,#075985,#147d9b)}
-#news .news-card-bulletin{background:linear-gradient(135deg,#a53b25,#e07832)}
-#news .news-card-anchors{background:linear-gradient(135deg,#176b48,#27a47a)}
-#first-bulletin[data-news-hidden="1"],#news-anchors[data-news-hidden="1"]{display:none!important}
-@media(max-width:850px){#news .news-landing-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#news .news-landing-cards>a{min-height:130px}}
-@media(max-width:560px){#news .news-landing-cards>a{padding:13px;min-height:120px}#news .news-landing-cards b{font-size:15px}#news .news-landing-cards span{font-size:12px}}
 </style>
 <style id="tv-news-feed-visibility-fix">
 /* Keep the live channel's six quick-action cards in the normal scrolling page flow. */
@@ -1112,31 +938,135 @@ main>section.section-preview-expanded .section-preview-toggle{
  }
 }
 </style>
-<style id="celebratory-landing-palettes">
-main>section.landing-screen{position:relative;isolation:isolate}
-#vision.landing-screen{background:linear-gradient(128deg,#f2e7ff 0%,#e3f3ff 52%,#fff0f4 100%)}
-#support-brahmins-tv.landing-screen{background:linear-gradient(125deg,#d9fff1 0%,#d9f6ff 48%,#f0e7ff 100%)}
-#fund-request.landing-screen{background:linear-gradient(125deg,#fff0cf 0%,#ffe0e7 50%,#f0e5ff 100%)}
-#advertise.landing-screen{background:linear-gradient(125deg,#e5e7ff 0%,#f7e4ff 52%,#dff7ff 100%)}
-#founders.landing-screen{background:linear-gradient(125deg,#681447 0%,#a32368 48%,#32104f 100%);color:#fff}
-#founders.landing-screen .framework{background:transparent}
-#founders.landing-screen .framework .section-head h2{color:#fff}
-#founders.landing-screen .framework .section-head p{color:#f7e7f1}
-#news.landing-screen{background:linear-gradient(125deg,#e0f7ff 0%,#d8f4f0 48%,#fff0dc 100%)}
-#watch-videos.landing-screen{background:linear-gradient(125deg,#dceaff 0%,#d8f5f4 52%,#eee4ff 100%)}
-#network.landing-screen{background:linear-gradient(125deg,#f0e3ff 0%,#ffe9dc 50%,#e1f5ff 100%)}
-#listings.landing-screen{background:linear-gradient(125deg,#ddf8e8 0%,#dff3ff 52%,#f4e9ff 100%)}
-#contact.landing-screen{background:linear-gradient(125deg,#e1f1ff 0%,#f0e7ff 52%,#fff0e2 100%)}
-#social.landing-screen{background:linear-gradient(125deg,#24103b 0%,#45206c 52%,#152f55 100%);color:#fff}
-#site-map.landing-screen{background:linear-gradient(125deg,#27103f 0%,#5b236c 50%,#8a4c35 100%);color:#fff}
-.section-preview-toggle{border:1px solid #f6c94e66!important;border-width:1px!important;background:var(--preview-button-bg,#35104f)!important;color:#ffe08a!important;box-shadow:none!important}
-#founders.landing-screen .section-preview-toggle,#social.landing-screen .section-preview-toggle,#site-map.landing-screen .section-preview-toggle{background:#35104f!important;color:#ffe08a!important}
-.section-preview-toggle:hover{transform:translateY(-1px)}
-@media(max-width:850px){
- main>section.landing-screen.section-preview-collapsed{height:calc(100svh - var(--site-header-height,74px));min-height:calc(100svh - var(--site-header-height,74px));max-height:calc(100svh - var(--site-header-height,74px))!important;overflow:hidden!important}
- main>section.landing-screen.section-preview-collapsed>.wrap{width:calc(100% - 32px)!important;max-height:100%;overflow:hidden}
+
+<style id="btv-consolidated-section-layout-v1">
+:root{--btv-head-h:74px}
+html{scroll-padding-top:var(--btv-head-h)}
+main>section[id],#site-map{scroll-margin-top:calc(var(--btv-head-h) + 8px)!important}
+@media(max-width:850px){:root{--btv-head-h:64px}}
+/* Single-screen sections: compact, complete, and never clipped. */
+#vision,#support-brahmins-tv,#fund-request,#network,#contact,#social,#site-map{
+ min-height:calc(100svh - var(--btv-head-h))!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+ box-sizing:border-box!important;
+ display:flex;align-items:center;
+ padding:clamp(22px,3.4vh,38px) 0!important;
 }
-</style></head><body><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
+#vision>.wrap,#support-brahmins-tv>.wrap,#fund-request>.wrap,#network>.wrap,#contact>.wrap,#social>.wrap{
+ width:min(var(--max),calc(100% - 44px))!important;max-width:var(--max)!important;
+ margin-inline:auto!important;min-width:0;max-height:none!important;overflow:visible!important
+}
+#vision h2,#support-brahmins-tv h2,#fund-request h2,#network h2,#contact h2,#social h2,#site-map h3{
+ font-size:clamp(27px,3.15vw,42px)!important;line-height:1.05!important;margin:5px 0 9px!important
+}
+#vision p,#support-brahmins-tv p,#network> .wrap>p,#contact p,#social> .wrap>p{font-size:clamp(12px,1.05vw,14px)!important;line-height:1.42!important}
+#vision .vision-grid{gap:clamp(18px,3vw,42px)!important;align-items:center}
+#vision .md-profile-link{margin-top:12px!important;padding:13px 15px!important}
+#vision .md-profile-link p{margin:5px 0!important}
+#support-brahmins-tv .support-options-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-top:14px!important}
+#support-brahmins-tv .support-options-card{min-width:0;padding:15px!important}
+#support-brahmins-tv .support-options-card h3{font-size:clamp(17px,1.6vw,21px)!important;margin:0 0 7px!important}
+#support-brahmins-tv .support-options-card p,#support-brahmins-tv .support-options-card li{font-size:12px!important;line-height:1.35!important}
+#support-brahmins-tv .support-options-card ul{margin:6px 0!important;padding-left:17px!important}
+#fund-request .fund-request-landing-inner{max-width:900px!important}
+#fund-request h2{font-size:clamp(30px,4vw,48px)!important;margin:8px auto 12px!important}
+#fund-request p:not(.fund-request-eyebrow){font-size:clamp(14px,1.25vw,17px)!important;margin:0 auto 16px!important}
+#fund-request .fund-request-landing-cta{padding:11px 20px!important;font-size:13px!important}
+#network .network-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;margin-top:16px!important}
+#network .network-grid a{min-width:0;padding:12px!important}
+#network .network-grid b{font-size:13px!important;line-height:1.2!important}
+#network .network-grid span{font-size:10px!important;line-height:1.25!important}
+#contact .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin-top:16px!important}
+#contact .contact-card{min-width:0;padding:17px!important;gap:7px!important}
+#contact .contact-card a{font-size:clamp(14px,1.3vw,17px)!important;overflow-wrap:anywhere}
+#contact .contact-card .contact-action{padding:8px 14px!important;font-size:12px!important}
+#social .social-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin-top:15px!important}
+#social .social-card-item{min-width:0}
+#social .social-card{min-height:90px!important;padding:10px 12px!important;gap:4px!important}
+#social .social-card b{font-size:14px!important}
+#social .social-card span{font-size:10px!important;margin:0 0 1px!important}
+#social .social-open-link{font-size:11px!important}
+#social .social-copy-button{font-size:9px!important;padding:4px 8px!important}
+#social .social-support-cards{margin-top:10px!important}
+#social .social-support-cards h3{font-size:15px!important;margin:0 0 6px!important}
+#social .social-support-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#social .social-support-grid article{min-width:0;padding:8px 10px!important;min-height:0!important}
+#social .social-support-grid b{font-size:11px!important}
+#social .social-support-grid p{font-size:10px!important;line-height:1.25!important;margin:2px 0 0!important}
+#site-map{width:100%;display:flex;align-items:center;justify-content:center;padding:28px 0!important}
+#site-map .site-map-inner{width:min(var(--max),calc(100% - 44px))!important;max-height:none!important;overflow:visible!important;margin:auto!important}
+#site-map .site-map-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(16px,3vw,42px)!important}
+#site-map h3{margin-bottom:14px!important}
+#site-map h4{font-size:13px!important;margin:0 0 7px!important}
+#site-map a{font-size:12px!important;line-height:1.55!important;margin:3px 0!important}
+#site-map .section-preview-toggle-wrap,.section-preview-toggle-wrap{display:none!important}
+main>section:after{pointer-events:none}
+/* Founding banner and all six framework cards form one continuous purple section. */
+#founders{background:linear-gradient(125deg,#681447 0%,#a32368 48%,#32104f 100%)!important;color:#fff!important}
+#founders .framework{background:transparent!important;color:#fff!important;padding:clamp(22px,3vh,38px) 0 0!important;margin:0!important}
+#founders .framework .section-head{margin-bottom:15px!important}
+#founders .framework .section-head h2{color:#fff!important;font-size:clamp(28px,3vw,40px)!important}
+#founders .framework .section-head p{color:#f7e7f1!important;font-size:13px!important}
+#founders .framework-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#founders .framework-card{min-width:0;background:#ffffff0d!important;border:1px solid #ffffff35!important;border-radius:14px!important;padding:16px!important;color:#fff!important}
+#founders .framework-card h3{color:#ffe08a!important;font-size:16px!important;margin:4px 0 6px!important}
+#founders .framework-card p,#founders .framework-card li{color:#f4eaf2!important;font-size:12px!important;line-height:1.4!important}
+#founders .framework-card .small{font-size:10px!important;line-height:1.35!important}
+#founders .framework-card .fnum{color:#ffe08a!important;font-weight:900}
+#founders .framework .section-head>div{max-width:100%!important}
+#founders .framework .important,#founders .framework .framework-note{background:#fff8e7!important;color:#49341a!important;border-radius:12px!important;padding:12px 15px!important;font-size:12px!important}
+#watch-videos .home-video-cta{margin-top:14px!important}
+#watch-videos .home-video-cta a{display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;border-radius:999px;background:#35104f;color:#fff;font-size:12px;font-weight:800}
+#news .home-news-actions.news-landing-cards{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin-top:15px!important}
+#news .home-news-actions.news-landing-cards>a{min-height:104px!important;padding:13px!important}
+#news .home-news-actions.news-landing-cards b{font-size:15px!important}
+#news .home-news-actions.news-landing-cards span{font-size:11px!important}
+#news .home-news-actions.news-landing-cards strong{font-size:10px!important}
+#tv-stage .section-preview-toggle-wrap,#tv-stage .section-preview-toggle{display:none!important}
+.full-section-link{display:inline-flex;align-items:center;justify-content:center;margin:18px 0 0;padding:10px 18px;border:1px solid #f6c94e55;border-radius:999px;background:#35104f;color:#ffe08a;font-size:12px;font-weight:800}
+@media(max-width:1050px){
+ #vision,#support-brahmins-tv,#fund-request,#network,#contact,#social,#site-map{padding:24px 0!important}
+ #network .network-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:850px){
+ #vision .vision-grid{grid-template-columns:1fr!important;gap:12px!important}
+ #support-brahmins-tv .support-options-grid{grid-template-columns:1fr!important}
+ #network .network-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #social .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #social .social-support-grid{grid-template-columns:1fr!important}
+ #site-map .site-map-grid{grid-template-columns:1fr 1fr!important}
+ #founders .framework-grid{grid-template-columns:1fr 1fr!important}
+ #news .home-news-actions.news-landing-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ #vision,#support-brahmins-tv,#fund-request,#network,#contact,#social,#site-map{min-height:0!important;padding:25px 0!important}
+ #vision h2,#support-brahmins-tv h2,#fund-request h2,#network h2,#contact h2,#social h2{font-size:28px!important}
+ #network .network-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #contact .contact-grid{grid-template-columns:1fr!important}
+ #site-map .site-map-grid{grid-template-columns:1fr 1fr!important;gap:15px!important}
+ #site-map a{font-size:11px!important}
+ #founders .framework-grid{grid-template-columns:1fr!important}
+ #news .home-news-actions.news-landing-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
+<script id="btv-full-destination-actions">
+(function(){
+ const destinations=[
+  ['advertise','Show More','/section.html?section=advertise'],
+  ['founders','Show More','/section.html?section=founders'],
+  ['listings','View Full Directory','/section.html?section=listings']
+ ];
+ destinations.forEach(([id,label,url])=>{
+  const section=document.getElementById(id);if(!section||section.querySelector('.full-section-link'))return;
+  const link=document.createElement('a');link.className='full-section-link';link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;
+  const inner=section.querySelector('.wrap')||section;inner.appendChild(link);
+ });
+ const header=document.querySelector('header');
+ const sync=()=>document.documentElement.style.setProperty('--btv-head-h',Math.ceil(header?.getBoundingClientRect().height||74)+'px');
+ sync();window.addEventListener('resize',sync);
+})();
+</script>
+</head><body><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
   <div class="tv-wrap">
     <div class="tv-head">
       <div>
@@ -1383,13 +1313,13 @@ main>section.landing-screen{position:relative;isolation:isolate}
       <div class="home-news-actions home-news-destinations news-landing-cards" aria-label="Explore Brahmins TV news">
         <a class="news-card-top50" href="https://www.brahminstv.com/flash-news/" target="_blank" rel="noopener noreferrer"><b>News Shots Top 50</b><span>Latest breaking headlines</span><strong>View Top 50 ↗</strong></a>
         <a class="news-card-archive" href="https://www.brahminstv.com/news-shots/" target="_blank" rel="noopener noreferrer"><b>News Shots Archive</b><span>Browse the full news archive</span><strong>Explore Archive ↗</strong></a>
-        <a class="news-card-bulletin" href="#first-bulletin" data-open-news-section="first-bulletin"><b>Weekly News Bulletin</b><span>Watch our trial bulletin editions</span><strong>Watch Bulletin ↓</strong></a>
-        <a class="news-card-anchors" href="#news-anchors" data-open-news-section="news-anchors"><b>Meet Our News Anchors</b><span>Meet the presenters of Brahmins TV</span><strong>Meet the Anchors ↓</strong></a>
+        <a class="news-card-bulletin" href="/section.html?section=news#first-bulletin" target="_blank" rel="noopener noreferrer"><b>Weekly News Bulletin</b><span>Watch our trial bulletin editions</span><strong>Watch Bulletin ↓</strong></a>
+        <a class="news-card-anchors" href="/section.html?section=news#news-anchors" target="_blank" rel="noopener noreferrer"><b>Meet Our News Anchors</b><span>Meet the presenters of Brahmins TV</span><strong>Meet the Anchors ↓</strong></a>
       </div>
     </div>
   </div>
 </section>
-<section class="first-bulletin" id="first-bulletin"><div class="wrap"><p class="section-kicker">MONTHLY NEWS BULLETINS</p><h2>Brahmins TV Weekly News Bulletin</h2><p class="bulletin-intro">We ran this four-week AI trial to assess AI capabilities. The results are presented here; regular bulletins will begin at a later date.</p><div class="bulletin-grid"><article class="bulletin-card"><div class="bulletin-card-head"><span class="bulletin-number">01</span><div><h3>First News Bulletin</h3><p>Edition 1</p></div></div><div class="bulletin-frame"><iframe src="https://www.youtube-nocookie.com/embed/QmWKSSdPya8" title="Brahmins TV News — First Bulletin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article><article class="bulletin-card bulletin-latest"><div class="bulletin-card-head"><span class="bulletin-number">02</span><div><span class="bulletin-latest-label">LATEST BULLETIN</span><h3>Second News Bulletin</h3><p>Edition 2</p></div></div><div class="bulletin-frame"><iframe src="https://www.youtube-nocookie.com/embed/ztaq6Up2rRQ" title="Brahmins TV News — Second Bulletin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article><article class="bulletin-card"><div class="bulletin-card-head"><span class="bulletin-number">03</span><div><h3>Third News Bulletin</h3><p>Edition 3</p></div></div><div class="bulletin-frame"><iframe src="https://www.youtube-nocookie.com/embed/JDZBF649sr4" title="Brahmins TV News — Third Bulletin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article><article class="bulletin-card"><div class="bulletin-card-head"><span class="bulletin-number">04</span><div><h3>Fourth News Bulletin</h3><p>Edition 4</p></div></div><div class="bulletin-frame"><iframe src="https://www.youtube-nocookie.com/embed/j9yXAXvbTdw" title="Brahmins TV News — Fourth Bulletin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article></div><p class="bulletin-caption">Brahmins TV – Unbowed. Unafraid.</p></div></section><section class="news-anchors" id="news-anchors"><div class="wrap"><div class="section-head"><div><p style="color:#5d2690;font-weight:800;letter-spacing:.15em;font-size:11px">BRAHMINS TV PRESENTERS</p><h2>Meet Our News Anchors</h2><p class="anchor-intro">The voices and faces bringing Brahmins TV stories to our audience. We welcome applications from aspiring news anchors — please email your profile to <a href="mailto:devarajan.jupiter@gmail.com">devarajan.jupiter@gmail.com</a>.</p></div></div><div class="anchor-grid"><article class="anchor-card"><img src="https://www.brahminstv.com/assets/news-anchors/brahmins-tv-sudhavalli-social-test.jpg" alt="Sudhavalli, Brahmins TV News Anchor" loading="lazy"><div class="anchor-card-body"><h3>Sudhavalli</h3><p>News Anchor · JMD &amp; Chief Editorial Officer</p></div></article><article class="anchor-card"><img src="https://www.brahminstv.com/assets/news-anchors/sanjana-news-anchor.jpg" alt="Sanjana, Brahmins TV News Anchor" loading="lazy"><div class="anchor-card-body"><h3>Sanjana</h3><p>News Anchor</p></div></article><article class="anchor-card"><img src="https://www.brahminstv.com/assets/news-anchors/devarajan-news-anchor.jpg" alt="Devarajan N.R., Brahmins TV News Anchor" loading="lazy"><div class="anchor-card-body"><h3>Devarajan N.R.</h3><p>News Anchor · MD &amp; Chief Editor</p></div></article></div></div></section><section class="home-video-section" id="watch-videos"><div class="wrap"><div class="video-section-head"><div><p class="video-kicker">WATCH &amp; DISCOVER</p><h2>Watch a few videos as you explore</h2><p class="video-intro">News, culture, spirituality and community stories from Brahmins TV. Here are a few videos to get you started.</p></div></div><div class="home-video-status" id="homeVideoStatus" aria-live="polite">Loading recent videos…</div><div class="home-video-grid" id="homeVideoGrid"><article class="home-video-card"><a class="home-video-thumb" href="https://www.youtube.com/watch?v=QmWKSSdPya8" target="_blank" rel="noopener" aria-label="Watch Brahmins TV first news bulletin"><img src="https://i.ytimg.com/vi/QmWKSSdPya8/hqdefault.jpg" loading="lazy" alt="Brahmins TV first news bulletin"></a><h3>Brahmins TV News — First Bulletin</h3></article></div><div class="home-video-cta"><a href="video-library.html">Want to watch more? Visit the full Video Library </a></div></div></section><section class="network" id="network"><div class="wrap"><p style="color:#5d2690;font-weight:800;letter-spacing:.15em;font-size:11px">EXISTING NETWORK</p><h2>Built alongside an existing entrepreneurial ecosystem.</h2><p style="color:#6a6070">The wider initiative includes business, technology, training, employment, social service, manufacturing and community platforms. Brahmins TV will have its own editorial identity and operating discipline.</p><div class="network-grid"><a href="https://saidevgroup.com" target="_blank"><b>SaiDev Group</b><span>Business &amp; entrepreneurial ecosystem</span></a><a href="https://gennextdigital.in" target="_blank"><b>GenNext Digital</b><span>Software, AI, cloud &amp; digital</span></a><a href="https://www.devajobportal.com" target="_blank"><b>Deva Job Portal</b><span>Employment &amp; professional network</span></a><a href="https://iatftrainingportal.com" target="_blank"><b>IATF Training Portal</b><span>Professional training</span></a><a href="https://funderspro.in" target="_blank"><b>FundersPro</b><span>Business funding ecosystem</span></a><a href="https://saisudhadevatrust.org" target="_blank"><b>Sai Sudha Deva Trust</b><span>Service &amp; cultural initiatives</span></a><a href="https://swarnabhairava.org" target="_blank"><b>Swarna Bhairava Temple</b><span>Culture &amp; spiritual heritage</span></a><a href="https://saidevtrailers.in" target="_blank"><b>SaiDev Trailers</b><span>Engineering &amp; manufacturing</span></a></div></div></section>
+<section class="first-bulletin" id="first-bulletin"><div class="wrap"><p class="section-kicker">MONTHLY NEWS BULLETINS</p><h2>Brahmins TV Weekly News Bulletin</h2><p class="bulletin-intro">We ran this four-week AI trial to assess AI capabilities. The results are presented here; regular bulletins will begin at a later date.</p><div class="bulletin-grid"><article class="bulletin-card"><div class="bulletin-card-head"><span class="bulletin-number">01</span><div><h3>First News Bulletin</h3><p>Edition 1</p></div></div><div class="bulletin-frame"><iframe src="https://www.youtube-nocookie.com/embed/QmWKSSdPya8" title="Brahmins TV News — First Bulletin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article><article class="bulletin-card bulletin-latest"><div class="bulletin-card-head"><span class="bulletin-number">02</span><div><span class="bulletin-latest-label">LATEST BULLETIN</span><h3>Second News Bulletin</h3><p>Edition 2</p></div></div><div class="bulletin-frame"><iframe src="https://www.youtube-nocookie.com/embed/ztaq6Up2rRQ" title="Brahmins TV News — Second Bulletin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article><article class="bulletin-card"><div class="bulletin-card-head"><span class="bulletin-number">03</span><div><h3>Third News Bulletin</h3><p>Edition 3</p></div></div><div class="bulletin-frame"><iframe src="https://www.youtube-nocookie.com/embed/JDZBF649sr4" title="Brahmins TV News — Third Bulletin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article><article class="bulletin-card"><div class="bulletin-card-head"><span class="bulletin-number">04</span><div><h3>Fourth News Bulletin</h3><p>Edition 4</p></div></div><div class="bulletin-frame"><iframe src="https://www.youtube-nocookie.com/embed/j9yXAXvbTdw" title="Brahmins TV News — Fourth Bulletin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article></div><p class="bulletin-caption">Brahmins TV – Unbowed. Unafraid.</p></div></section><section class="news-anchors" id="news-anchors"><div class="wrap"><div class="section-head"><div><p style="color:#5d2690;font-weight:800;letter-spacing:.15em;font-size:11px">BRAHMINS TV PRESENTERS</p><h2>Meet Our News Anchors</h2><p class="anchor-intro">The voices and faces bringing Brahmins TV stories to our audience. We welcome applications from aspiring news anchors — please email your profile to <a href="mailto:devarajan.jupiter@gmail.com">devarajan.jupiter@gmail.com</a>.</p></div></div><div class="anchor-grid"><article class="anchor-card"><img src="https://www.brahminstv.com/assets/news-anchors/brahmins-tv-sudhavalli-social-test.jpg" alt="Sudhavalli, Brahmins TV News Anchor" loading="lazy"><div class="anchor-card-body"><h3>Sudhavalli</h3><p>News Anchor · JMD &amp; Chief Editorial Officer</p></div></article><article class="anchor-card"><img src="https://www.brahminstv.com/assets/news-anchors/sanjana-news-anchor.jpg" alt="Sanjana, Brahmins TV News Anchor" loading="lazy"><div class="anchor-card-body"><h3>Sanjana</h3><p>News Anchor</p></div></article><article class="anchor-card"><img src="https://www.brahminstv.com/assets/news-anchors/devarajan-news-anchor.jpg" alt="Devarajan N.R., Brahmins TV News Anchor" loading="lazy"><div class="anchor-card-body"><h3>Devarajan N.R.</h3><p>News Anchor · MD &amp; Chief Editor</p></div></article></div></div></section><section class="home-video-section" id="watch-videos"><div class="wrap"><div class="video-section-head"><div><p class="video-kicker">WATCH &amp; DISCOVER</p><h2>Watch a few videos as you explore</h2><p class="video-intro">News, culture, spirituality and community stories from Brahmins TV. Here are a few videos to get you started.</p></div></div><div class="home-video-status" id="homeVideoStatus" aria-live="polite">Loading recent videos…</div><div class="home-video-grid" id="homeVideoGrid"><article class="home-video-card"><a class="home-video-thumb" href="https://www.youtube.com/watch?v=QmWKSSdPya8" target="_blank" rel="noopener" aria-label="Watch Brahmins TV first news bulletin"><img src="https://i.ytimg.com/vi/QmWKSSdPya8/hqdefault.jpg" loading="lazy" alt="Brahmins TV first news bulletin"></a><h3>Brahmins TV News — First Bulletin</h3></article></div><div class="home-video-cta"><a href="https://beta.brahminstv.com/video-library">Want to watch more? Visit the full Video Library </a></div></div></section><section class="network" id="network"><div class="wrap"><p style="color:#5d2690;font-weight:800;letter-spacing:.15em;font-size:11px">EXISTING NETWORK</p><h2>Built alongside an existing entrepreneurial ecosystem.</h2><p style="color:#6a6070">The wider initiative includes business, technology, training, employment, social service, manufacturing and community platforms. Brahmins TV will have its own editorial identity and operating discipline.</p><div class="network-grid"><a href="https://saidevgroup.com" target="_blank"><b>SaiDev Group</b><span>Business &amp; entrepreneurial ecosystem</span></a><a href="https://gennextdigital.in" target="_blank"><b>GenNext Digital</b><span>Software, AI, cloud &amp; digital</span></a><a href="https://www.devajobportal.com" target="_blank"><b>Deva Job Portal</b><span>Employment &amp; professional network</span></a><a href="https://iatftrainingportal.com" target="_blank"><b>IATF Training Portal</b><span>Professional training</span></a><a href="https://funderspro.in" target="_blank"><b>FundersPro</b><span>Business funding ecosystem</span></a><a href="https://saisudhadevatrust.org" target="_blank"><b>Sai Sudha Deva Trust</b><span>Service &amp; cultural initiatives</span></a><a href="https://swarnabhairava.org" target="_blank"><b>Swarna Bhairava Temple</b><span>Culture &amp; spiritual heritage</span></a><a href="https://saidevtrailers.in" target="_blank"><b>SaiDev Trailers</b><span>Engineering &amp; manufacturing</span></a></div></div></section>
 
 <section class="listings" id="listings"><div class="wrap">
   <div class="directory-intro">
@@ -1549,96 +1479,6 @@ main>section.landing-screen{position:relative;isolation:isolate}
  window.addEventListener('hashchange',revealHash);
  window.addEventListener('DOMContentLoaded',revealHash);
  revealHash();
-})();
-</script><script id="one-screen-preview-controller">
-(function(){
- const landingIds=['tv-stage','vision','support-brahmins-tv','fund-request','advertise','founders','news','watch-videos','network','listings','contact','social','site-map'];
- const header=document.querySelector('header');
- function syncHeaderHeight(){if(header)document.documentElement.style.setProperty('--site-header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}
- function addLandingScreens(){
-   ['first-bulletin','news-anchors'].forEach(id=>{const extra=document.getElementById(id);if(extra&&!extra.dataset.newsHiddenReady){extra.dataset.newsHiddenReady='1';extra.dataset.newsHidden='1';extra.style.display='none'}});
-   syncHeaderHeight();
-   landingIds.forEach(id=>{
-     const section=document.getElementById(id);if(!section)return;
-     section.classList.add('landing-screen');
-     if(section.dataset.landingReady==='1')return;
-     section.dataset.landingReady='1';
-     const bg=getComputedStyle(section).backgroundColor;
-     if(bg&&bg!=='rgba(0, 0, 0, 0)')section.style.setProperty('--preview-fade',bg);
-     section.classList.add('section-preview-collapsed');
-     const wrap=document.createElement('div');wrap.className='section-preview-toggle-wrap';
-     const button=document.createElement('button');button.type='button';button.className='section-preview-toggle';
-     const label=id==='watch-videos'?'Watch More':id==='site-map'?'Explore More':id==='fund-request'?'View More':'Show More';
-     button.textContent=label;button.setAttribute('aria-label',label+' — open full '+(id==='site-map'?'sitemap':id)+' page in a new tab');
-     button.addEventListener('click',()=>window.open('/section.html?section='+encodeURIComponent(id),'_blank','noopener'));
-     wrap.appendChild(button);section.insertBefore(wrap,section.firstChild);
-   });
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(addLandingScreens,350));else setTimeout(addLandingScreens,350);
- window.addEventListener('load',()=>setTimeout(addLandingScreens,700),{once:true});
- window.addEventListener('resize',syncHeaderHeight);
-})();
-</script><script id="landing-screen-menu-navigation">
-(function(){
- const nav=document.querySelector('header .links');
- const header=document.querySelector('header');
- const mainLandingIds=['tv-stage','vision','support-brahmins-tv','fund-request','advertise','founders','news','watch-videos','network','listings','contact','social','site-map'];
- function syncHeader(){if(header)document.documentElement.style.setProperty('--site-header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}
- function resetPreviews(){
-   mainLandingIds.forEach(id=>{
-     const section=document.getElementById(id);if(!section)return;
-     section.classList.remove('section-preview-expanded');
-     section.classList.add('section-preview-collapsed');
-     const button=section.querySelector('.section-preview-toggle');
-     if(button){
-       button.textContent=id==='watch-videos'?'Watch More':id==='site-map'?'Explore More':id==='fund-request'?'View More':'Show More';
-       button.setAttribute('aria-expanded','false');
-     }
-   });
-   ['first-bulletin','news-anchors'].forEach(id=>{
-     const section=document.getElementById(id);
-     if(section){section.dataset.newsHidden='1';section.style.display='none';}
-   });
- }
- function align(target,behavior){
-   syncHeader();
-   const offset=header?header.getBoundingClientRect().height:0;
-   const top=target.getBoundingClientRect().top+window.scrollY-offset;
-   window.scrollTo({top:Math.max(0,top),behavior:behavior||'auto'});
- }
- if(nav)nav.addEventListener('click',function(e){
-   const link=e.target.closest('a[href^="#"]');
-   if(!link)return;
-   const raw=link.getAttribute('href');
-   let id;try{id=decodeURIComponent(raw.slice(1))}catch(_){id=raw.slice(1)}
-   const target=document.getElementById(id);
-   if(!target)return;
-   e.preventDefault();
-   resetPreviews();
-   const hash='#'+encodeURIComponent(id);
-   if(location.hash!==hash)history.pushState(null,'',hash);
-   nav.classList.remove('open');
-   document.querySelectorAll('.revenue-nav-group').forEach(g=>g.classList.remove('open'));
-   if(id==='tv-stage'||id==='top'){window.scrollTo({top:0,behavior:'smooth'});return;}
-   align(target,'smooth');
-   setTimeout(()=>align(target,'auto'),500);
- });
- window.addEventListener('popstate',function(){
-   if(!location.hash)return;
-   let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(_){id=location.hash.slice(1)}
-   const target=document.getElementById(id);if(target)align(target,'auto');
- });
- window.addEventListener('resize',syncHeader);
- syncHeader();
-})();
-</script><script id="news-destination-card-handler">
-(function(){
- document.addEventListener('click',function(e){
-   const card=e.target.closest('[data-open-news-section]');if(!card)return;
-   e.preventDefault();
-   const id=card.getAttribute('data-open-news-section');
-   window.open('/section.html?section=news#'+encodeURIComponent(id),'_blank','noopener');
- });
 })();
 </script>
 </body></html>
