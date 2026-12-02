@@ -1126,7 +1126,7 @@ main>section[id].btv-preview-collapsed:after,
    if(section.dataset.btvPreviewReady==='1')return;
    section.dataset.btvPreviewReady='1';
    const computed=getComputedStyle(section);
-   const fade=computed.backgroundColor&&computed.backgroundColor!=='rgba(0, 0, 0, 0)'?computed.backgroundColor:'#180b25';
+   const dark=['tv-stage','founders','social','site-map'].includes(id);const fade=dark?'#21102c':'#fff4e8';
    section.style.setProperty('--btv-preview-fade',fade);
    const wrap=document.createElement('div');wrap.className='btv-see-more-wrap';
    const link=document.createElement('a');link.className='btv-see-more';
