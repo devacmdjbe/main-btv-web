@@ -1396,7 +1396,24 @@ main>section.landing-screen.section-preview-collapsed:after,
 (function(){
  const nav=document.querySelector('header .links');
  const header=document.querySelector('header');
+ const mainLandingIds=['tv-stage','vision','support-brahmins-tv','fund-request','advertise','founders','news','watch-videos','network','listings','contact','social','site-map'];
  function syncHeader(){if(header)document.documentElement.style.setProperty('--site-header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}
+ function resetPreviews(){
+   mainLandingIds.forEach(id=>{
+     const section=document.getElementById(id);if(!section)return;
+     section.classList.remove('section-preview-expanded');
+     section.classList.add('section-preview-collapsed');
+     const button=section.querySelector('.section-preview-toggle');
+     if(button){
+       button.textContent=id==='watch-videos'?'Watch More':id==='site-map'?'Explore More':id==='fund-request'?'Open FundersPro':'See More';
+       button.setAttribute('aria-expanded','false');
+     }
+   });
+   ['first-bulletin','news-anchors'].forEach(id=>{
+     const section=document.getElementById(id);
+     if(section){section.dataset.newsHidden='1';section.style.display='none';}
+   });
+ }
  function align(target,behavior){
    syncHeader();
    const offset=header?header.getBoundingClientRect().height:0;
@@ -1407,15 +1424,16 @@ main>section.landing-screen.section-preview-collapsed:after,
    const link=e.target.closest('a[href^="#"]');
    if(!link)return;
    const raw=link.getAttribute('href');
-   if(raw==='#tv-stage'||raw==='#top'){e.preventDefault();history.pushState(null,'','#tv-stage');window.scrollTo({top:0,behavior:'smooth'});nav.classList.remove('open');return;}
    let id;try{id=decodeURIComponent(raw.slice(1))}catch(_){id=raw.slice(1)}
    const target=document.getElementById(id);
    if(!target)return;
    e.preventDefault();
+   resetPreviews();
    const hash='#'+encodeURIComponent(id);
    if(location.hash!==hash)history.pushState(null,'',hash);
    nav.classList.remove('open');
    document.querySelectorAll('.revenue-nav-group').forEach(g=>g.classList.remove('open'));
+   if(id==='tv-stage'||id==='top'){window.scrollTo({top:0,behavior:'smooth'});return;}
    align(target,'smooth');
    setTimeout(()=>align(target,'auto'),500);
  });
@@ -1423,28 +1441,6 @@ main>section.landing-screen.section-preview-collapsed:after,
    if(!location.hash)return;
    let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(_){id=location.hash.slice(1)}
    const target=document.getElementById(id);if(target)align(target,'auto');
- });
- document.addEventListener('click',function(e){
-   const card=e.target.closest('[data-open-news-section]');
-   if(!card)return;
-   const id=card.getAttribute('data-open-news-section');
-   const target=document.getElementById(id);
-   if(!target)return;
-   e.preventDefault();
-   target.dataset.newsHidden='0';
-   target.style.display='';
-   target.classList.add('landing-screen','section-preview-collapsed');
-   if(!target.dataset.newsLandingButton){
-     target.dataset.newsLandingButton='1';
-     const wrap=document.createElement('div');wrap.className='section-preview-toggle-wrap';
-     const btn=document.createElement('button');btn.type='button';btn.className='section-preview-toggle';btn.textContent='Show More';
-     btn.addEventListener('click',()=>{const expanded=target.classList.toggle('section-preview-expanded');target.classList.toggle('section-preview-collapsed',!expanded);btn.textContent=expanded?'Show Less':'Show More';});
-     wrap.appendChild(btn);target.appendChild(wrap);
-   }
-   history.pushState(null,'','#'+id);
-   syncHeaderHeight();
-   const top=target.getBoundingClientRect().top+window.scrollY-(header?header.getBoundingClientRect().height:0);
-   window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
  });
  window.addEventListener('resize',syncHeader);
  syncHeader();
