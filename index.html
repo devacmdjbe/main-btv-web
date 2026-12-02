@@ -830,6 +830,83 @@ main>section.section-preview-expanded .section-preview-toggle-wrap{position:stat
 .powered-by-gennext a:hover{text-decoration:underline;color:#fff}
 @media(max-width:850px){#social .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#social .social-card{min-height:105px!important}#social .social-support-grid{grid-template-columns:1fr!important}}
 @media(max-width:560px){main>section.section-preview-collapsed{max-height:calc(100svh - 90px)!important;padding-bottom:100px!important}#social .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#social .social-card{min-height:100px!important;padding:10px!important}#social .social-support-grid{grid-template-columns:1fr!important}}
+
+/* 13 celebratory, viewport-fitted landing screens */
+:root{--site-header-height:74px}
+html{scroll-padding-top:calc(var(--site-header-height) + 12px)}
+header{z-index:100}
+main>section.landing-screen,
+#site-map.landing-screen{
+  min-height:calc(100svh - var(--site-header-height));
+  scroll-margin-top:calc(var(--site-header-height) + 12px)!important;
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  padding:clamp(30px,5vh,58px) 0;
+}
+main>section.landing-screen>.wrap,
+#site-map.landing-screen>.wrap{
+  width:min(var(--max),calc(100% - 44px));
+  margin-inline:auto;
+  position:relative;
+  z-index:1;
+}
+main>section.landing-screen h2,
+#site-map.landing-screen h3{ text-wrap:balance }
+#tv-stage.landing-screen{background:radial-gradient(circle at 78% 20%,#7c3aed 0,#38105b 38%,#11051f 78%);color:#fff}
+#vision.landing-screen{background:radial-gradient(circle at 88% 12%,#b7f4e7 0,transparent 34%),linear-gradient(125deg,#e9fbf7 0%,#f5f0ff 52%,#fff0e8 100%)}
+#vision.landing-screen:before,#network.landing-screen:before,#listings.landing-screen:before,#contact.landing-screen:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 85%,#ffffffb0 0,transparent 30%)}
+#support-brahmins-tv.landing-screen{background:radial-gradient(circle at 85% 18%,#9d4edd 0,transparent 32%),linear-gradient(125deg,#210b3d,#45105f 55%,#751c69);color:#fff}
+#advertise.landing-screen{background:radial-gradient(circle at 88% 10%,#d5f6ff 0,transparent 32%),linear-gradient(125deg,#e8f7ff,#f1edff 55%,#fff3df)}
+#founders.landing-screen{background:radial-gradient(circle at 82% 15%,#ff9f9f 0,transparent 35%),linear-gradient(125deg,#59133f,#92265f 54%,#35104f);color:#fff}
+#fund-request.landing-screen{background:radial-gradient(circle at 85% 15%,#fff0a8 0,transparent 36%),linear-gradient(125deg,#fff3d0,#ffd8b5 55%,#ffe7ec);color:#35152d}
+#news.landing-screen{background:radial-gradient(circle at 90% 15%,#b9f5f1 0,transparent 34%),linear-gradient(125deg,#e6fbff,#f1f3ff 58%,#fff4e6)}
+#watch-videos.landing-screen{background:radial-gradient(circle at 85% 12%,#e7c7ff 0,transparent 34%),linear-gradient(125deg,#f4eaff,#fff3f8 54%,#fff6df)}
+#network.landing-screen{background:radial-gradient(circle at 88% 12%,#baf4ce 0,transparent 34%),linear-gradient(125deg,#e9fff0,#e8f8ff 55%,#f5f0ff)}
+#listings.landing-screen{background:radial-gradient(circle at 90% 12%,#ffd7b8 0,transparent 34%),linear-gradient(125deg,#fff1e4,#fff8e8 54%,#fbeaff)}
+#contact.landing-screen{background:radial-gradient(circle at 90% 12%,#c5e6ff 0,transparent 34%),linear-gradient(125deg,#eaf5ff,#e9e9ff 55%,#f7efff)}
+#social.landing-screen{background:radial-gradient(circle at 85% 12%,#287d8d 0,transparent 34%),linear-gradient(125deg,#081d3c,#123f62 52%,#35104f);color:#fff}
+#site-map.landing-screen{background:radial-gradient(circle at 82% 12%,#56317c 0,transparent 34%),linear-gradient(125deg,#090d25,#17143b 55%,#301047);color:#fff}
+#fund-request .fund-request-landing-inner{max-width:1000px;text-align:center}
+.fund-request-eyebrow{font-size:12px;font-weight:900;letter-spacing:.18em;color:#9b4a16}
+#fund-request h2{font:800 clamp(34px,5vw,58px)/1.08 'Playfair Display',serif;color:#37162e;margin:10px auto 18px;max-width:900px}
+#fund-request p:not(.fund-request-eyebrow){font-size:clamp(16px,1.5vw,20px);color:#654454;max-width:700px;margin:0 auto 24px}
+.fund-request-landing-cta{display:inline-flex;gap:12px;align-items:center;padding:15px 25px;border-radius:999px;background:linear-gradient(135deg,#6c2478,#35104f);color:#fff;font-weight:900;box-shadow:0 8px 24px #5a164533;border:1px solid #fff8}
+main>section.landing-screen.section-preview-collapsed,
+#site-map.landing-screen.section-preview-collapsed{
+  height:calc(100svh - var(--site-header-height));
+  min-height:calc(100svh - var(--site-header-height));
+  max-height:calc(100svh - var(--site-header-height))!important;
+  padding:clamp(24px,4vh,46px) 0 104px!important;
+  justify-content:center;
+}
+main>section.landing-screen.section-preview-collapsed>.wrap,
+#site-map.landing-screen.section-preview-collapsed>.wrap{
+  max-height:100%;
+  overflow:hidden;
+}
+main>section.landing-screen.section-preview-expanded,
+#site-map.landing-screen.section-preview-expanded{
+  height:auto;min-height:calc(100svh - var(--site-header-height));max-height:none!important;
+  display:block;overflow:visible;padding:58px 0 76px!important;
+}
+main>section.landing-screen.section-preview-expanded>.wrap,
+#site-map.landing-screen.section-preview-expanded>.wrap{max-height:none;overflow:visible}
+main>section.landing-screen.section-preview-collapsed:after,
+#site-map.landing-screen.section-preview-collapsed:after{height:110px;background:linear-gradient(180deg,transparent,var(--preview-fade,rgba(15,10,35,.96)) 70%)}
+#site-map.landing-screen.section-preview-collapsed{display:flex}
+#site-map.landing-screen.section-preview-collapsed>.site-map-grid{max-height:100%;overflow:hidden}
+#site-map.landing-screen.section-preview-expanded>.site-map-grid{max-height:none;overflow:visible}
+@media(max-width:850px){
+ :root{--site-header-height:64px}
+ main>section.landing-screen,#site-map.landing-screen{padding:26px 0}
+ main>section.landing-screen.section-preview-collapsed,#site-map.landing-screen.section-preview-collapsed{padding:20px 0 96px!important}
+}
+@media(max-width:560px){
+ main>section.landing-screen.section-preview-expanded,#site-map.landing-screen.section-preview-expanded{padding:34px 0 58px!important}
+}
 </style></head><body><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
   <div class="tv-wrap">
     <div class="tv-head">
@@ -870,7 +947,7 @@ main>section.section-preview-expanded .section-preview-toggle-wrap{position:stat
     
     <div class="home-news-actions tv-action-cards" aria-label="Brahmins TV quick actions"><a href="#support-brahmins-tv">Support Us</a><a href="#advertise">Advertise</a><a href="#founders" class="interest">Be a Founding Member</a><a href="https://funderspro.in" target="_blank" rel="noopener noreferrer">Fund Request</a><a href="#news">News</a><a href="#network">Network</a></div><p class="tv-footnote">Brahmins TV videos play in a single full-width player. The next channel video is selected randomly when playback finishes. Flash News remains available in the fixed ticker at the bottom.</p>
   </div>
-</section></main><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#top">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><div class="revenue-nav-group"><a class="revenue-nav-primary" href="#advertise" aria-expanded="false" aria-controls="revenueSubmenu">Advertise</a><div class="revenue-nav-submenu" id="revenueSubmenu"><a href="#package-1">Package 1 · Business Listings</a><a href="#package-2">Package 2 · Landing Page Ads</a><a href="#package-3">Package 3 · Social Media Ads</a><a href="#package-4">Package 4 · Social Media Boosting</a><a href="#package-5">Package 5 · Premium AI Video</a></div></div><a href="#founders">Be a Founder</a><a href="https://funderspro.in" target="_blank" rel="noopener noreferrer" class="fund-request-nav">Fund Request</a><div class="revenue-nav-group news-nav-group"><a class="revenue-nav-primary" href="#news" aria-expanded="false" aria-controls="newsSubmenu">News</a><div class="revenue-nav-submenu" id="newsSubmenu"><a href="https://www.brahminstv.com/flash-news/">News Shots Top 50</a><a href="https://www.brahminstv.com/news-shots/">News Shots Archive</a><a href="#first-bulletin">Weekly Trial News Bulletin</a><a href="#news-anchors">Meet Our News Anchors</a></div></div><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main><section class="hero"><div class="wrap"><div><div class="eyebrow">NEWS &nbsp;|&nbsp; CULTURE &nbsp;|&nbsp; HERITAGE &nbsp;|&nbsp; PEOPLE</div><h1>Brahmins TV<br><em>Brahmins TV&nbsp; | &nbsp;Unbowed. Unafraid.&nbsp; | &nbsp;Brahmins TV</em></h1><div class="hero-md-message hero-md-message-primary"><p>FROM THE MD &amp; CHIEF EDITOR</p><blockquote>“Time to start a new TV channel — but start it with discipline, credibility and patience. Build the audience first, grow the programming steadily and scale the network as collective capability and resources allow.”</blockquote><strong>Devarajan N.R. (NRD)</strong><span>MD &amp; Chief Editor · Brahmins TV</span></div></div><div class="hero-panel"><iframe class="hero-video" src="https://www.youtube-nocookie.com/embed/nSRYpznBAtM?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=nSRYpznBAtM&amp;controls=1&amp;rel=0&amp;playsinline=1" title="Brahmins TV homepage hero video" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></section><section class="vision" id="vision"><div class="wrap vision-grid"><div><p style="color:#5d2690;font-weight:800;letter-spacing:.15em;font-size:11px">ABOUT BRAHMINS TV</p><h2>A credible media platform for people who want to be heard.</h2></div><div><p class="lead" style="color:#4f4655">Brahmins TV is being developed as a digital-first media network, beginning online and growing progressively towards television and OTT.</p><p style="color:#6a6070">The initiative is focused on <strong>Brahmin • General Castes (GC) • EWS • Middle-class • Tax-paying community</strong>, while aiming to serve a wider public through responsible journalism, useful information, culture, heritage, entertainment and community-focused programming.</p><div class="md-profile-link" style="margin-top:22px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#f2e8ff,#fff5d9);border:1px solid #dcc5ed"><strong style="display:block;color:#35104f;font-size:17px">Meet Our MD &amp; Chief Editor — Devarajan N.R. (NRD)</strong><p style="margin:7px 0 14px;color:#51445c;font-size:14px">Learn more about the Chairman’s business experience, leadership and vision for the SaiDev Group ecosystem.</p><a href="https://saidevgroup-com.devarajan-jupiter.workers.dev/chairman" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;background:#35104f;color:#fff;border:1px solid #f6c94e;border-radius:999px;padding:11px 16px;font-weight:800;font-size:13px">Read the Chairman’s Profile </a></div></div></div></section><section class="support-campaign" id="support-brahmins-tv">
+</section></main><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main><section class="hero"><div class="wrap"><div><div class="eyebrow">NEWS &nbsp;|&nbsp; CULTURE &nbsp;|&nbsp; HERITAGE &nbsp;|&nbsp; PEOPLE</div><h1>Brahmins TV<br><em>Brahmins TV&nbsp; | &nbsp;Unbowed. Unafraid.&nbsp; | &nbsp;Brahmins TV</em></h1><div class="hero-md-message hero-md-message-primary"><p>FROM THE MD &amp; CHIEF EDITOR</p><blockquote>“Time to start a new TV channel — but start it with discipline, credibility and patience. Build the audience first, grow the programming steadily and scale the network as collective capability and resources allow.”</blockquote><strong>Devarajan N.R. (NRD)</strong><span>MD &amp; Chief Editor · Brahmins TV</span></div></div><div class="hero-panel"><iframe class="hero-video" src="https://www.youtube-nocookie.com/embed/nSRYpznBAtM?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=nSRYpznBAtM&amp;controls=1&amp;rel=0&amp;playsinline=1" title="Brahmins TV homepage hero video" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></section><section class="vision" id="vision"><div class="wrap vision-grid"><div><p style="color:#5d2690;font-weight:800;letter-spacing:.15em;font-size:11px">ABOUT BRAHMINS TV</p><h2>A credible media platform for people who want to be heard.</h2></div><div><p class="lead" style="color:#4f4655">Brahmins TV is being developed as a digital-first media network, beginning online and growing progressively towards television and OTT.</p><p style="color:#6a6070">The initiative is focused on <strong>Brahmin • General Castes (GC) • EWS • Middle-class • Tax-paying community</strong>, while aiming to serve a wider public through responsible journalism, useful information, culture, heritage, entertainment and community-focused programming.</p><div class="md-profile-link" style="margin-top:22px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#f2e8ff,#fff5d9);border:1px solid #dcc5ed"><strong style="display:block;color:#35104f;font-size:17px">Meet Our MD &amp; Chief Editor — Devarajan N.R. (NRD)</strong><p style="margin:7px 0 14px;color:#51445c;font-size:14px">Learn more about the Chairman’s business experience, leadership and vision for the SaiDev Group ecosystem.</p><a href="https://saidevgroup-com.devarajan-jupiter.workers.dev/chairman" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;background:#35104f;color:#fff;border:1px solid #f6c94e;border-radius:999px;padding:11px 16px;font-weight:800;font-size:13px">Read the Chairman’s Profile </a></div></div></div></section><section class="support-campaign" id="support-brahmins-tv">
   <div class="wrap">
     <p class="support-campaign-eyebrow">SUPPORT BRAHMINS TV</p>
     <h2>Every form of support helps us grow.</h2>
@@ -903,6 +980,14 @@ main>section.section-preview-expanded .section-preview-toggle-wrap{position:stat
       </article>
     </div>
   </div>
+</section>
+<section class="fund-request-landing" id="fund-request">
+ <div class="wrap fund-request-landing-inner">
+  <p class="fund-request-eyebrow">FUND REQUESTS</p>
+  <h2>Bring your funding request to the right platform.</h2>
+  <p>Submit and explore fundraising requests through FundersPro, our dedicated fundraising platform.</p>
+  <a class="fund-request-landing-cta" href="https://funderspro.in" target="_blank" rel="noopener noreferrer">Continue to FundersPro <span aria-hidden="true">↗</span></a>
+ </div>
 </section><section class="advertise" id="advertise">
   <div class="wrap">
     <div class="section-head">
@@ -1138,7 +1223,7 @@ main>section.section-preview-expanded .section-preview-toggle-wrap{position:stat
 <div class="social-card-item social-x"><div class="social-card"><b>X / Twitter</b><span>@BrahminsTV</span><a class="social-open-link" href="https://x.com/BrahminsTV" target="_blank" rel="noopener noreferrer">Open profile</a><button type="button" class="social-copy-button" data-copy-url="https://BrahminsTV.com/x">Copy link</button></div></div>
 <div class="social-card-item social-linkedin"><div class="social-card"><b>LinkedIn</b><span>Brahmins TV</span><a class="social-open-link" href="https://www.linkedin.com/company/143771928" target="_blank" rel="noopener noreferrer">Open page</a><button type="button" class="social-copy-button" data-copy-url="https://BrahminsTV.com/li">Copy link</button></div></div>
 <div class="social-card-item social-sharechat"><div class="social-card"><b>ShareChat</b><span>@brahmins_tv</span><a class="social-open-link" href="https://sharechat.com/profile/brahminstv" target="_blank" rel="noopener noreferrer">Open profile</a><button type="button" class="social-copy-button" data-copy-url="https://BrahminsTV.com/sc">Copy link</button></div></div>
-</div><div class="social-support social-support-cards"><h3>Help Brahmins TV Grow</h3><div class="social-support-grid"><article><b>Follow &amp; Engage</b><p>Follow our channels. Like, comment on and watch our content.</p></article><article><b>Share &amp; Spread</b><p>Share our videos and introduce Brahmins TV to your networks.</p></article><article><b>Connect &amp; Contribute</b><p>Introduce advertisers and collaborators, or offer your skills and expertise.</p></article></div></div></div></section></main><footer class="footer"><div class="site-map" id="site-map"><h3>Website Sitemap</h3><div class="site-map-grid"><div><h4>Explore Brahmins TV</h4><a href="#top">Home</a><a href="#vision">About Brahmins TV</a><a href="#tv-stage">Watch Brahmins TV</a><a href="#support-brahmins-tv">Support Us</a><a href="#founders">Founding 200 — Express Interest</a><a href="#founders">Become a Founding Member</a><a href="investor.html">Investor / Business Model</a><a href="#network">Our Existing Network</a><a href="#social">Official Social Channels</a></div><div><h4>News &amp; Video</h4><a href="#news">News Shots — Top 50</a><a href="https://www.brahminstv.com/flash-news/" target="_blank" rel="noopener noreferrer">News Shots Top 50 — Full Page</a><a href="https://www.brahminstv.com/news-shots/" target="_blank" rel="noopener noreferrer">News Shots Archive</a><a href="#first-bulletin">Weekly Trial News Bulletin</a><a href="#news-anchors">Meet Our News Anchors</a><a href="#watch-videos">Video Preview</a><a href="video-library.html">Full Video Library</a></div><div><h4>Advertise &amp; Listings</h4><a href="#advertise">Advertising Overview</a><a href="#package-1">Package 1 — Business Listings</a><a href="#package-2">Package 2 — Landing Page Advertising</a><a href="#package-3">Package 3 — Social Media Advertising</a><a href="#package-4">Package 4 — Social Media Boosting</a><a href="#package-5">Package 5 — Premium AI Video</a><a href="#listings">Business Directory — Premium Listings</a><a href="https://funderspro.in" target="_blank" rel="noopener noreferrer">Fund Request — FundersPro</a></div></div></div><div class="footer-utility-strip"><a href="#contact">Contact</a><span>•</span><a href="terms.html">Terms of Service</a><span>•</span><a href="privacy.html">Privacy Policy</a></div><p class="powered-by-gennext">Powered By <a href="https://gennextdigital.in" target="_blank" rel="noopener noreferrer">GenNext Digital</a></p><div class="wrap legal"><p><strong>Important:</strong> Brahmins TV is presently a proposed media initiative. Any company/entity structure, investment or participation terms will be subject to finalisation, applicable laws, regulatory requirements and definitive documentation. This website is an expression-of-interest and information platform only and is not a public offer, prospectus or guarantee of returns.</p><p>© 2026 Brahmins TV. All rights reserved.</p></div></footer><div class="modal" id="interestModal" aria-hidden="true"><div class="modal-card"><button class="close" aria-label="Close">×</button><h2>🙏 BRAHMINS TV – TIME TO BUILD A NEW MEDIA NETWORK! 🙏</h2><p>I am looking for 200 credible, like-minded and financially capable founding participants to build a strong television and digital media network focused on the Brahmin, General Caste (GC), EWS, Middle-class and Tax-paying communities.</p><p>The proposed network will cover news, entertainment, culture, heritage and community issues.</p><h3>Who can join?</h3><p>Genuine, committed individuals interested in becoming founding investors, strategic contributors or active participants in this long-term initiative.</p><p>📩 Interested candidates may email <a class="email" href="mailto:devarajan.jupiter@gmail.com">devarajan.jupiter@gmail.com</a> with:</p><ul><li>Full name, location and professional profile/CV</li><li>Current occupation and organisation</li><li>LinkedIn profile</li><li>Business/entrepreneurial experience</li><li>Approximate investment capacity</li><li>Expected involvement and reason for joining</li><li>Relevant media, technology or business experience</li></ul><p>Only credible and committed candidates will be shortlisted after preliminary verification. Financial documents are not required at this stage.</p><p>🎯 Target: 200 Founding Participants<br>Further details will be shared with shortlisted candidates.</p><p>Devarajan N.R (NRD)<br>President – Brahmin (GC) Political Party - <a class="email" href="https://DevaPoliticalParty.org">DevaPoliticalParty.org</a><br>Chairman – <a class="email" href="https://SaiDevGroup.com">SaiDevGroup.com</a><br>President – <a class="email" href="https://SaiSudhaDevaTrust.org">SaiSudhaDevaTrust.org</a><br>📱 +91 93624 39124</p></div></div><script>const listingSearch=document.getElementById('listingSearch'),listingCards=[...document.querySelectorAll('#listingGrid .listing-card')],listingEmpty=document.getElementById('listingEmpty'),listingCount=document.getElementById('listingCount');let activeCategory='all';function filterListings(){const q=listingSearch.value.trim().toLowerCase();let visible=0;listingCards.forEach(card=>{const text=(card.dataset.search||'').toLowerCase(),cat=card.dataset.category||'';const showText=!q||text.includes(q),showCat=activeCategory==='all'||cat===activeCategory;card.style.display=showText&&showCat?'':'none';if(showText&&showCat)visible++});listingEmpty.hidden=visible!==0;listingCount.textContent=visible+' listing'+(visible===1?'':'s')+' • ₹5,000/year each'}listingSearch.addEventListener('input',filterListings);document.querySelectorAll('.listing-filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.listing-filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');activeCategory=btn.dataset.category;filterListings()}));const menu=document.querySelector('.menu'),links=document.querySelector('.links');function closeMobileMenu(){links.classList.remove('open')}menu.addEventListener('click',e=>{e.stopPropagation();links.classList.toggle('open')});document.addEventListener('pointerdown',e=>{if(!links.classList.contains('open'))return;if(!links.contains(e.target)&&!menu.contains(e.target))closeMobileMenu()});links.addEventListener('click',e=>{if(e.target===links)closeMobileMenu()});document.querySelectorAll('.revenue-nav-group').forEach(group=>{const primary=group.querySelector('.revenue-nav-primary');primary.addEventListener('click',e=>{e.preventDefault();const target=document.querySelector(primary.getAttribute('href'));if(window.matchMedia('(max-width:850px)').matches){closeMobileMenu();group.classList.remove('open');primary.setAttribute('aria-expanded','false');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});return;}const expanded=group.classList.toggle('open');primary.setAttribute('aria-expanded',String(expanded));if(expanded&&target)target.scrollIntoView({behavior:'smooth',block:'start'});});});document.querySelectorAll('.revenue-nav-submenu a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.revenue-nav-group').forEach(group=>{group.classList.remove('open');const primary=group.querySelector('.revenue-nav-primary');if(primary)primary.setAttribute('aria-expanded','false');});links.classList.remove('open');}));document.querySelectorAll('.links>a').forEach(a=>a.addEventListener('click',closeMobileMenu));const modal=document.getElementById('interestModal');function openModal(e){e.preventDefault();modal.classList.add('open');modal.setAttribute('aria-hidden','false')}document.querySelectorAll('.interest').forEach(a=>a.addEventListener('click',openModal));document.querySelector('.close').addEventListener('click',()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true')});modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}});</script><script>
+</div><div class="social-support social-support-cards"><h3>Help Brahmins TV Grow</h3><div class="social-support-grid"><article><b>Follow &amp; Engage</b><p>Follow our channels. Like, comment on and watch our content.</p></article><article><b>Share &amp; Spread</b><p>Share our videos and introduce Brahmins TV to your networks.</p></article><article><b>Connect &amp; Contribute</b><p>Introduce advertisers and collaborators, or offer your skills and expertise.</p></article></div></div></div></section></main><footer class="footer"><div class="site-map" id="site-map"><h3>Website Sitemap</h3><div class="site-map-grid"><div><h4>Explore Brahmins TV</h4><a href="#top">Home</a><a href="#vision">About Brahmins TV</a><a href="#tv-stage">Watch Brahmins TV</a><a href="#support-brahmins-tv">Support Us</a><a href="#founders">Founding 200 — Express Interest</a><a href="#founders">Become a Founding Member</a><a href="investor.html">Investor / Business Model</a><a href="#network">Our Existing Network</a><a href="#social">Official Social Channels</a><a href="#fund-request">Fund Request</a></div><div><h4>News &amp; Video</h4><a href="#news">News Shots — Top 50</a><a href="https://www.brahminstv.com/flash-news/" target="_blank" rel="noopener noreferrer">News Shots Top 50 — Full Page</a><a href="https://www.brahminstv.com/news-shots/" target="_blank" rel="noopener noreferrer">News Shots Archive</a><a href="#first-bulletin">Weekly Trial News Bulletin</a><a href="#news-anchors">Meet Our News Anchors</a><a href="#watch-videos">Video Preview</a><a href="video-library.html">Full Video Library</a></div><div><h4>Advertise &amp; Listings</h4><a href="#advertise">Advertising Overview</a><a href="#package-1">Package 1 — Business Listings</a><a href="#package-2">Package 2 — Landing Page Advertising</a><a href="#package-3">Package 3 — Social Media Advertising</a><a href="#package-4">Package 4 — Social Media Boosting</a><a href="#package-5">Package 5 — Premium AI Video</a><a href="#listings">Business Directory — Premium Listings</a><a href="https://funderspro.in" target="_blank" rel="noopener noreferrer">Fund Request — FundersPro</a></div></div></div><div class="footer-utility-strip"><a href="#contact">Contact</a><span>•</span><a href="terms.html">Terms of Service</a><span>•</span><a href="privacy.html">Privacy Policy</a></div><p class="powered-by-gennext">Powered By <a href="https://gennextdigital.in" target="_blank" rel="noopener noreferrer">GenNext Digital</a></p><div class="wrap legal"><p><strong>Important:</strong> Brahmins TV is presently a proposed media initiative. Any company/entity structure, investment or participation terms will be subject to finalisation, applicable laws, regulatory requirements and definitive documentation. This website is an expression-of-interest and information platform only and is not a public offer, prospectus or guarantee of returns.</p><p>© 2026 Brahmins TV. All rights reserved.</p></div></footer><div class="modal" id="interestModal" aria-hidden="true"><div class="modal-card"><button class="close" aria-label="Close">×</button><h2>🙏 BRAHMINS TV – TIME TO BUILD A NEW MEDIA NETWORK! 🙏</h2><p>I am looking for 200 credible, like-minded and financially capable founding participants to build a strong television and digital media network focused on the Brahmin, General Caste (GC), EWS, Middle-class and Tax-paying communities.</p><p>The proposed network will cover news, entertainment, culture, heritage and community issues.</p><h3>Who can join?</h3><p>Genuine, committed individuals interested in becoming founding investors, strategic contributors or active participants in this long-term initiative.</p><p>📩 Interested candidates may email <a class="email" href="mailto:devarajan.jupiter@gmail.com">devarajan.jupiter@gmail.com</a> with:</p><ul><li>Full name, location and professional profile/CV</li><li>Current occupation and organisation</li><li>LinkedIn profile</li><li>Business/entrepreneurial experience</li><li>Approximate investment capacity</li><li>Expected involvement and reason for joining</li><li>Relevant media, technology or business experience</li></ul><p>Only credible and committed candidates will be shortlisted after preliminary verification. Financial documents are not required at this stage.</p><p>🎯 Target: 200 Founding Participants<br>Further details will be shared with shortlisted candidates.</p><p>Devarajan N.R (NRD)<br>President – Brahmin (GC) Political Party - <a class="email" href="https://DevaPoliticalParty.org">DevaPoliticalParty.org</a><br>Chairman – <a class="email" href="https://SaiDevGroup.com">SaiDevGroup.com</a><br>President – <a class="email" href="https://SaiSudhaDevaTrust.org">SaiSudhaDevaTrust.org</a><br>📱 +91 93624 39124</p></div></div><script>const listingSearch=document.getElementById('listingSearch'),listingCards=[...document.querySelectorAll('#listingGrid .listing-card')],listingEmpty=document.getElementById('listingEmpty'),listingCount=document.getElementById('listingCount');let activeCategory='all';function filterListings(){const q=listingSearch.value.trim().toLowerCase();let visible=0;listingCards.forEach(card=>{const text=(card.dataset.search||'').toLowerCase(),cat=card.dataset.category||'';const showText=!q||text.includes(q),showCat=activeCategory==='all'||cat===activeCategory;card.style.display=showText&&showCat?'':'none';if(showText&&showCat)visible++});listingEmpty.hidden=visible!==0;listingCount.textContent=visible+' listing'+(visible===1?'':'s')+' • ₹5,000/year each'}listingSearch.addEventListener('input',filterListings);document.querySelectorAll('.listing-filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.listing-filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');activeCategory=btn.dataset.category;filterListings()}));const menu=document.querySelector('.menu'),links=document.querySelector('.links');function closeMobileMenu(){links.classList.remove('open')}menu.addEventListener('click',e=>{e.stopPropagation();links.classList.toggle('open')});document.addEventListener('pointerdown',e=>{if(!links.classList.contains('open'))return;if(!links.contains(e.target)&&!menu.contains(e.target))closeMobileMenu()});links.addEventListener('click',e=>{if(e.target===links)closeMobileMenu()});document.querySelectorAll('.revenue-nav-group').forEach(group=>{const primary=group.querySelector('.revenue-nav-primary');primary.addEventListener('click',e=>{e.preventDefault();const target=document.querySelector(primary.getAttribute('href'));if(window.matchMedia('(max-width:850px)').matches){closeMobileMenu();group.classList.remove('open');primary.setAttribute('aria-expanded','false');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});return;}const expanded=group.classList.toggle('open');primary.setAttribute('aria-expanded',String(expanded));if(expanded&&target)target.scrollIntoView({behavior:'smooth',block:'start'});});});document.querySelectorAll('.revenue-nav-submenu a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.revenue-nav-group').forEach(group=>{group.classList.remove('open');const primary=group.querySelector('.revenue-nav-primary');if(primary)primary.setAttribute('aria-expanded','false');});links.classList.remove('open');}));document.querySelectorAll('.links>a').forEach(a=>a.addEventListener('click',closeMobileMenu));const modal=document.getElementById('interestModal');function openModal(e){e.preventDefault();modal.classList.add('open');modal.setAttribute('aria-hidden','false')}document.querySelectorAll('.interest').forEach(a=>a.addEventListener('click',openModal));document.querySelector('.close').addEventListener('click',()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true')});modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}});</script><script>
 (function(){
  const grid=document.getElementById('homeVideoGrid'),status=document.getElementById('homeVideoStatus');
  if(!grid||!status)return;
@@ -1236,73 +1321,39 @@ main>section.section-preview-expanded .section-preview-toggle-wrap{position:stat
 })();
 </script><script id="one-screen-preview-controller">
 (function(){
- const excluded=new Set(['watch-videos']);
- const sections=[...document.querySelectorAll('main>section[id]')].filter(s=>!excluded.has(s.id)&&!s.classList.contains('hero')&&!s.classList.contains('tv-stage'));
- function addPreviewControls(){
-   sections.forEach(section=>{
-     if(section.dataset.previewReady==='1'&&(section.classList.contains('section-preview-collapsed')||section.classList.contains('section-preview-expanded')))return;
-     const available=Math.max(420,window.innerHeight-110);
-     if(section.scrollHeight<=available+30)return;
-     section.dataset.previewReady='1';
+ const landingIds=['tv-stage','vision','support-brahmins-tv','advertise','founders','fund-request','news','watch-videos','network','listings','contact','social','site-map'];
+ const header=document.querySelector('header');
+ function syncHeaderHeight(){
+   if(header)document.documentElement.style.setProperty('--site-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
+ }
+ function addLandingScreens(){
+   syncHeaderHeight();
+   landingIds.forEach(id=>{
+     const section=document.getElementById(id);
+     if(!section)return;
+     section.classList.add('landing-screen');
+     if(section.dataset.landingReady==='1')return;
+     section.dataset.landingReady='1';
      const sectionBg=getComputedStyle(section).backgroundColor;
      if(sectionBg&&sectionBg!=='rgba(0, 0, 0, 0)')section.style.setProperty('--preview-fade',sectionBg);
      section.classList.add('section-preview-collapsed');
      const wrap=document.createElement('div');wrap.className='section-preview-toggle-wrap';
-     const button=document.createElement('button');button.type='button';button.className='section-preview-toggle';button.textContent='See more in this section';button.setAttribute('aria-expanded','false');
+     const button=document.createElement('button');button.type='button';button.className='section-preview-toggle';
+     const label=id==='watch-videos'?'Watch More':id==='site-map'?'Explore More':id==='fund-request'?'Open FundersPro':'See More';
+     button.textContent=label;button.setAttribute('aria-expanded','false');
      button.addEventListener('click',()=>{
        const expanded=section.classList.toggle('section-preview-expanded');
        section.classList.toggle('section-preview-collapsed',!expanded);
-       button.textContent=expanded?'Show less':'See more in this section';
+       button.textContent=expanded?'Show Less':label;
        button.setAttribute('aria-expanded',String(expanded));
+       syncHeaderHeight();
      });
      wrap.appendChild(button);section.appendChild(wrap);
    });
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(addPreviewControls,500));
- else setTimeout(addPreviewControls,500);
- window.addEventListener('load',()=>setTimeout(addPreviewControls,900),{once:true});
- window.addEventListener('resize',()=>{sections.forEach(s=>{if(s.dataset.previewReady==='1'&&s.classList.contains('section-preview-collapsed'))s.style.maxHeight='';});});
-})();
-<script id="precise-section-navigation">
-(function(){
- function targetFor(link){
-   const raw=link.getAttribute('href');
-   if(!raw||raw==='#'||raw.charAt(0)!=='#')return null;
-   let id;try{id=decodeURIComponent(raw.slice(1));}catch(e){id=raw.slice(1);}
-   return document.getElementById(id);
- }
- function goTo(target,hash){
-   const header=document.querySelector('header');
-   const align=()=>{
-     const offset=(header?header.getBoundingClientRect().height:0)+12;
-     const top=target.getBoundingClientRect().top+window.scrollY-offset;
-     window.scrollTo({top:Math.max(0,top),behavior:'auto'});
-   };
-   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-     align();
-     setTimeout(align,260);
-   }));
- }
- document.addEventListener('click',function(e){
-   const link=e.target.closest('a[href^="#"]');
-   if(!link||link.classList.contains('interest')||link.hasAttribute('data-no-section-scroll'))return;
-   const target=targetFor(link);if(!target)return;
-   e.preventDefault();e.stopImmediatePropagation();
-   const hash='#'+encodeURIComponent(target.id);
-   if(location.hash!==hash)history.pushState(null,'',hash);
-   const menu=document.querySelector('.links');
-   if(menu)menu.classList.remove('open');
-   document.querySelectorAll('.revenue-nav-group').forEach(group=>{
-     group.classList.remove('open');
-     const primary=group.querySelector('.revenue-nav-primary');
-     if(primary)primary.setAttribute('aria-expanded','false');
-   });
-   goTo(target,hash);
- },true);
- window.addEventListener('popstate',function(){
-   if(!location.hash)return;
-   let id;try{id=decodeURIComponent(location.hash.slice(1));}catch(e){id=location.hash.slice(1);}
-   const target=document.getElementById(id);if(target)goTo(target,location.hash);
- });
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(addLandingScreens,350));
+ else setTimeout(addLandingScreens,350);
+ window.addEventListener('load',()=>setTimeout(addLandingScreens,700),{once:true});
+ window.addEventListener('resize',syncHeaderHeight);
 })();
 </script></script></body></html>
