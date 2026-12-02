@@ -1073,6 +1073,55 @@ main>section.section-preview-expanded .section-preview-toggle{
  }
 }
 </style>
+<style id="tv-side-cards-visual-polish">
+/* Six quick-action cards: visually integrated with the live channel's purple/gold stage. */
+@media(min-width:1100px){
+ #tv-stage .tv-action-cards{
+   grid-template-columns:clamp(132px,11vw,178px) clamp(132px,11vw,178px)!important;
+   grid-template-rows:repeat(3,minmax(0,1fr))!important;
+   gap:14px!important;
+   height:min(68vh,calc(100svh - 190px))!important;
+ }
+ #tv-stage .tv-action-cards>a{
+   position:relative!important;
+   overflow:hidden!important;
+   min-height:0!important;
+   padding:14px 12px!important;
+   border:1px solid #f6d77a99!important;
+   border-radius:17px!important;
+   color:#fff6d9!important;
+   background:linear-gradient(145deg,#51216fcf 0%,#29113fdc 58%,#160b27e8 100%)!important;
+   box-shadow:0 12px 28px #08020b66,inset 0 1px 0 #ffffff28!important;
+   backdrop-filter:blur(9px)!important;
+   -webkit-backdrop-filter:blur(9px)!important;
+   font-size:clamp(12px,.95vw,15px)!important;
+   letter-spacing:.01em!important;
+   text-shadow:0 1px 5px #0008!important;
+   transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease!important;
+ }
+ #tv-stage .tv-action-cards>a:nth-child(2),
+ #tv-stage .tv-action-cards>a:nth-child(5){
+   background:linear-gradient(145deg,#754126d9 0%,#47231fdc 58%,#21101fe8 100%)!important;
+   border-color:#ffd18a99!important;
+ }
+ #tv-stage .tv-action-cards>a:nth-child(3),
+ #tv-stage .tv-action-cards>a:nth-child(6){
+   background:linear-gradient(145deg,#3d356fcf 0%,#241a4bdc 58%,#130d29e8 100%)!important;
+   border-color:#c9b7ff99!important;
+ }
+ #tv-stage .tv-action-cards>a:before{
+   content:''!important;position:absolute!important;left:16px!important;right:16px!important;top:0!important;height:3px!important;
+   border-radius:0 0 5px 5px!important;background:linear-gradient(90deg,#ffe28b,#f6c94e,#fff0bf)!important;
+   box-shadow:0 0 14px #f6c94e66!important;
+ }
+ #tv-stage .tv-action-cards>a:hover{
+   transform:translateY(-3px)!important;
+   border-color:#ffe9a5!important;
+   background:linear-gradient(145deg,#69328aee,#28113fee)!important;
+   box-shadow:0 17px 34px #08020b88,inset 0 1px 0 #ffffff38!important;
+ }
+}
+</style>
 </head><body><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
   <div class="tv-wrap">
     <div class="tv-head">
