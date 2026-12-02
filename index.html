@@ -1113,13 +1113,99 @@ main>section[id].btv-preview-collapsed:after,
  #site-map a{font-size:11px!important;line-height:1.42!important}
 }
 </style>
+
+<style id="precision-layout-and-preview-fix">
+/* One-screen previews: keep the ticker visible, preserve each section's own identity,
+   and avoid clipping unrelated sections or editorial subsections. */
+.homepage-news-extra-hidden{display:none!important}
+#tv-stage.btv-preview-collapsed{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+#tv-stage.btv-preview-collapsed:after,#tv-stage .btv-see-more-wrap{display:none!important}
+#news.btv-preview-collapsed{--btv-preview-fade:#fff!important}
+#support-brahmins-tv.btv-preview-collapsed{--btv-preview-fade:#241034!important}
+#watch-videos.btv-preview-collapsed{--btv-preview-fade:#f8f3fb!important}
+#advertise.btv-preview-collapsed{--btv-preview-fade:#f7f0fb!important}
+#founders.btv-preview-collapsed{--btv-preview-fade:#21102c!important}
+#listings.btv-preview-collapsed{--btv-preview-fade:#f8f2fc!important}
+#news .home-news-kicker{margin-bottom:12px!important}
+#news .home-news-ticker{margin-bottom:18px!important}
+#news .home-news-preview h2{font-size:clamp(30px,3vw,40px)!important;margin-bottom:12px!important}
+#news .home-news-preview-item{font-size:16px!important;padding:11px 16px!important}
+#news .home-news-actions{margin-top:17px!important;gap:12px!important}
+#news .home-news-actions a{min-height:84px!important;padding:13px 14px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;font-size:16px!important;line-height:1.25!important;box-shadow:0 4px 0 #e9c34c!important}
+#news .home-news-actions a b{font-size:16px!important;line-height:1.2!important}
+#news .home-news-actions a span,#news .home-news-actions a strong{font-size:13px!important;line-height:1.25!important}
+#support-brahmins-tv{background:linear-gradient(135deg,#2b1041 0%,#170923 100%)!important;color:#fff!important;padding:42px 0!important}
+#support-brahmins-tv .support-campaign-eyebrow{margin:0 0 8px!important}
+#support-brahmins-tv h2{font-size:clamp(32px,3.5vw,44px)!important;margin:6px 0 10px!important}
+#support-brahmins-tv .support-campaign-lead{max-width:900px!important;margin:0 0 18px!important;font-size:16px!important;line-height:1.45!important}
+#support-brahmins-tv .support-options-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+#support-brahmins-tv .support-options-card{padding:17px 19px!important;background:#ffffff0a!important;border-color:#f6c94e66!important}
+#support-brahmins-tv .support-options-card h3{font-size:22px!important;margin:0 0 8px!important}
+#support-brahmins-tv .support-options-card li{margin:0 0 12px!important;font-size:14px!important;line-height:1.4!important}
+#support-brahmins-tv .support-options-card p{font-size:13px!important;line-height:1.4!important;margin:4px 0 7px!important}
+#support-brahmins-tv .support-options-card a{font-size:14px!important}
+#vision{background:linear-gradient(120deg,#fbf8fd 0%,#f1e8f7 100%)!important;padding:42px 0!important}
+#vision .vision-grid{gap:42px!important;align-items:center!important}
+#vision h2{font-size:clamp(36px,4vw,50px)!important;line-height:1.08!important}
+#vision .lead{font-size:17px!important;line-height:1.5!important}
+#vision .md-profile-link{margin-top:14px!important;padding:15px 17px!important}
+#fund-request{background:linear-gradient(120deg,#f4eafa 0%,#fff4d9 100%)!important;padding:42px 0!important}
+#fund-request .fund-request-landing-inner{max-width:980px!important}
+#fund-request h2{font-size:clamp(34px,4vw,48px)!important}
+#fund-request p{font-size:17px!important;line-height:1.5!important}
+#network{background:linear-gradient(120deg,#f6effa 0%,#fff9eb 100%)!important;padding:40px 0!important}
+#network h2{font-size:clamp(34px,4vw,48px)!important}
+#network .network-grid{margin-top:18px!important;gap:10px!important}
+#network .network-grid a{padding:13px 15px!important}
+#network .network-grid b{font-size:15px!important}
+#network .network-grid span{font-size:12px!important}
+#listings{background:linear-gradient(120deg,#f8f3fb 0%,#fffaf0 100%)!important;padding:38px 0!important}
+#listings .directory-intro{margin-bottom:14px!important}
+#listings .directory-intro h2{font-size:clamp(34px,4vw,48px)!important;line-height:1.08!important}
+#listings .directory-price{padding:12px 18px!important}
+#listings .listing-search{height:52px!important;margin:12px 0!important}
+#listings .listing-filters{margin-bottom:16px!important}
+#listings .listing-card{min-height:210px!important}
+#listings .listing-main{min-height:210px!important}
+#social{background:linear-gradient(135deg,#170923 0%,#2b1041 100%)!important;padding:34px 0!important}
+#social .social-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin-top:18px!important}
+#social .social-card-item .social-card{min-height:0!important;padding:13px 15px!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:7px 10px!important}
+#social .social-card b{font-size:16px!important;flex:1 0 100%!important}
+#social .social-card span{font-size:12px!important;margin:0!important;flex:1 1 100%!important}
+#social .social-open-link,#social .social-copy-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:32px!important;padding:6px 11px!important;border-radius:999px!important;font-size:12px!important;line-height:1.2!important}
+#social .social-support-cards{margin-top:18px!important}
+#social .social-support-cards h3{font-size:19px!important;margin-bottom:10px!important}
+#social .social-support-grid{gap:10px!important}
+#social .social-support-grid article{padding:12px 14px!important}
+#social .social-support-grid b{font-size:14px!important;margin-bottom:4px!important}
+#social .social-support-grid p{font-size:13px!important;line-height:1.4!important}
+@media(max-width:850px){
+ #vision,#support-brahmins-tv,#fund-request,#network,#listings,#social{padding:30px 0!important}
+ #support-brahmins-tv .support-options-grid{grid-template-columns:1fr!important}
+ #support-brahmins-tv .support-options-card{padding:16px!important}
+ #social .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #social .social-support-grid{grid-template-columns:1fr!important}
+ #news .home-news-actions a{min-height:76px!important}
+}
+@media(max-width:560px){
+ #vision .vision-grid{gap:15px!important}
+ #vision h2,#fund-request h2,#network h2,#listings .directory-intro h2{font-size:clamp(30px,8vw,38px)!important}
+ #news .home-news-actions a{padding:10px 8px!important}
+ #news .home-news-actions a b{font-size:14px!important}
+ #news .home-news-actions a span,#news .home-news-actions a strong{font-size:12px!important}
+ #social .social-grid{gap:8px!important}
+ #social .social-card-item .social-card{padding:11px!important}
+ #social .social-open-link,#social .social-copy-button{padding:6px 9px!important;font-size:11px!important}
+}
+</style>
 <script id="btv-full-destination-actions">
 (function(){
- const destinations=['tv-stage','news','watch-videos','advertise','founders'];
+ const destinations=['news','support-brahmins-tv','watch-videos','advertise','founders','listings'];
  const header=document.querySelector('header');
  function syncHeader(){document.documentElement.style.setProperty('--btv-head-h',Math.ceil(header?header.getBoundingClientRect().height:74)+'px')}
  function applyPreviews(){
   syncHeader();
+  ['first-bulletin','news-anchors'].forEach(id=>{const extra=document.getElementById(id);if(extra)extra.classList.add('homepage-news-extra-hidden')});
   destinations.forEach(id=>{
    const section=document.getElementById(id);if(!section)return;
    section.classList.add('btv-preview-collapsed');
