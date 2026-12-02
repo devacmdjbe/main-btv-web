@@ -1025,6 +1025,31 @@ main>section.landing-screen.section-preview-collapsed:after,
  #tv-stage .tv-action-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:0 10px!important}
 }
 </style>
+
+<style id="unified-preview-toggle-position">
+/* One in-flow toggle: it changes label in place and never creates a floating duplicate. */
+main>section.section-preview-collapsed .section-preview-toggle-wrap{
+ position:absolute!important;left:0!important;right:0!important;bottom:20px!important;
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ width:100%!important;margin:0!important;transform:none!important;
+}
+main>section.section-preview-expanded .section-preview-toggle-wrap{
+ position:sticky!important;top:calc(var(--site-header-height,74px) + 8px)!important;
+ z-index:120!important;display:flex!important;justify-content:center!important;
+ align-items:center!important;width:100%!important;margin:0 auto 18px!important;
+ padding:8px 0!important;box-sizing:border-box!important;
+ background:linear-gradient(180deg,var(--preview-fade,rgba(20,10,35,.92)) 0%,transparent 100%)!important;
+}
+main>section.section-preview-expanded .section-preview-toggle{
+ position:relative!important;left:auto!important;right:auto!important;top:auto!important;
+ transform:none!important;margin:0!important;
+}
+@media(max-width:850px){
+ main>section.section-preview-expanded .section-preview-toggle-wrap{
+   top:calc(var(--site-header-height,64px) + 4px)!important;
+ }
+}
+</style>
 </head><body><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
   <div class="tv-wrap">
     <div class="tv-head">
@@ -1480,7 +1505,7 @@ main>section.landing-screen.section-preview-collapsed:after,
        }
        syncHeaderHeight();
      });
-     wrap.appendChild(button);section.appendChild(wrap);
+     wrap.appendChild(button);section.insertBefore(wrap,section.firstChild);
    });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(addLandingScreens,350));
@@ -1563,7 +1588,7 @@ main>section.landing-screen.section-preview-collapsed:after,
        button.textContent=expanded?'Show Less':'Show More';
        button.setAttribute('aria-expanded',String(expanded));
      });
-     wrap.appendChild(button);section.appendChild(wrap);
+     wrap.appendChild(button);section.insertBefore(wrap,section.firstChild);
    }
    history.pushState(null,'','#'+id);
    const header=document.querySelector('header');
@@ -1573,35 +1598,4 @@ main>section.landing-screen.section-preview-collapsed:after,
  });
 })();
 </script>
-<script id="mobile-preview-expansion-anchor-fix">
-(function(){
- let activeClone=null;
- function clearClone(){if(activeClone){activeClone.remove();activeClone=null;}}
- document.addEventListener('click',function(e){
-   const button=e.target.closest('.section-preview-toggle');
-   if(!button||window.matchMedia('(min-width: 851px)').matches)return;
-   const section=button.closest('section.landing-screen, #site-map.landing-screen');
-   if(!section)return;
-   const rect=button.getBoundingClientRect();
-   const wasCollapsed=section.classList.contains('section-preview-collapsed');
-   if(!wasCollapsed)return;
-   clearClone();
-   requestAnimationFrame(function(){
-     const clone=button.cloneNode(true);
-     clone.removeAttribute('id');
-     clone.setAttribute('aria-hidden','true');
-     clone.setAttribute('tabindex','-1');
-     clone.textContent='Show Less';
-     clone.style.cssText+=';position:fixed!important;z-index:10050!important;left:'+rect.left+'px!important;top:'+rect.top+'px!important;margin:0!important;pointer-events:auto!important;transform:none!important;';
-     clone.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();clearClone();button.click();});
-     document.body.appendChild(clone);
-     activeClone=clone;
-     const removeOnScroll=()=>{clearClone();window.removeEventListener('scroll',removeOnScroll);};
-     window.addEventListener('scroll',removeOnScroll,{passive:true});
-     clone.addEventListener('keydown',function(ev){if(ev.key==='Escape')clearClone();});
-     window.setTimeout(()=>{if(!section.classList.contains('section-preview-expanded'))clearClone();},100);
-   });
- },true);
- window.addEventListener('resize',clearClone,{passive:true});
-})();
-</script></body></html>
+</body></html>
