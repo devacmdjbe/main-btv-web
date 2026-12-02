@@ -1063,6 +1063,46 @@ main>section:after{pointer-events:none}
 #watch-videos .home-video-grid{gap:12px!important}
 #watch-videos .home-video-card h3{font-size:13px!important;line-height:1.3!important}
 #watch-videos .video-intro{font-size:14px!important;line-height:1.4!important}
+
+/* Consistent one-screen previews with an always-visible See More action. */
+main>section[id].btv-preview-collapsed,#site-map.btv-preview-collapsed{
+ position:relative!important;box-sizing:border-box!important;
+ height:calc(100svh - var(--btv-head-h))!important;
+ min-height:calc(100svh - var(--btv-head-h))!important;
+ max-height:calc(100svh - var(--btv-head-h))!important;
+ overflow:hidden!important;isolation:isolate;
+}
+main>section[id].btv-preview-collapsed>.wrap,
+#site-map.btv-preview-collapsed>.site-map-inner{
+ max-height:100%!important;overflow:hidden!important;min-width:0;
+}
+main>section[id].btv-preview-collapsed:after,
+#site-map.btv-preview-collapsed:after{
+ content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:116px;
+ pointer-events:none;background:linear-gradient(180deg,transparent,var(--btv-preview-fade,#180b25) 72%);
+}
+.btv-see-more-wrap{
+ position:absolute!important;z-index:5!important;left:0!important;right:0!important;bottom:16px!important;
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ margin:0!important;padding:0 12px!important;pointer-events:none!important;
+}
+.btv-see-more{
+ pointer-events:auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:38px!important;padding:9px 24px!important;border:1px solid #f6c94e!important;border-radius:999px!important;
+ background:#35104f!important;color:#ffe08a!important;font:800 13px/1.2 'DM Sans',Arial,sans-serif!important;
+ text-decoration:none!important;box-shadow:0 5px 18px #0003!important;cursor:pointer!important;
+}
+.btv-see-more:hover{background:#4a176b!important;transform:translateY(-1px)}
+@media(max-width:850px){
+ main>section[id].btv-preview-collapsed,#site-map.btv-preview-collapsed{
+  height:calc(100svh - var(--btv-head-h))!important;
+  min-height:calc(100svh - var(--btv-head-h))!important;
+  max-height:calc(100svh - var(--btv-head-h))!important;
+ }
+ .btv-see-more-wrap{bottom:12px!important}
+ .btv-see-more{min-height:36px!important;padding:8px 21px!important;font-size:12px!important}
+}
+
 @media(min-width:851px) and (max-height:760px){
  #vision,#support-brahmins-tv,#fund-request,#network,#contact,#social,#site-map{padding-top:16px!important;padding-bottom:16px!important}
  #vision h2,#support-brahmins-tv h2,#fund-request h2,#network h2,#contact h2,#social h2{font-size:clamp(25px,2.7vw,34px)!important}
@@ -1075,19 +1115,30 @@ main>section:after{pointer-events:none}
 </style>
 <script id="btv-full-destination-actions">
 (function(){
- const destinations=[
-  ['advertise','Show More','/section.html?section=advertise'],
-  ['founders','Show More','/section.html?section=founders'],
-  ['listings','View Full Directory','/section.html?section=listings']
- ];
- destinations.forEach(([id,label,url])=>{
-  const section=document.getElementById(id);if(!section||section.querySelector('.full-section-link'))return;
-  const link=document.createElement('a');link.className='full-section-link';link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;
-  const inner=section.querySelector('.wrap')||section;inner.appendChild(link);
- });
+ const destinations=['tv-stage','vision','support-brahmins-tv','fund-request','advertise','founders','news','watch-videos','network','listings','contact','social','site-map'];
  const header=document.querySelector('header');
- const sync=()=>document.documentElement.style.setProperty('--btv-head-h',Math.ceil(header?.getBoundingClientRect().height||74)+'px');
- sync();window.addEventListener('resize',sync);
+ function syncHeader(){document.documentElement.style.setProperty('--btv-head-h',Math.ceil(header?header.getBoundingClientRect().height:74)+'px')}
+ function applyPreviews(){
+  syncHeader();
+  destinations.forEach(id=>{
+   const section=document.getElementById(id);if(!section)return;
+   section.classList.add('btv-preview-collapsed');
+   if(section.dataset.btvPreviewReady==='1')return;
+   section.dataset.btvPreviewReady='1';
+   const computed=getComputedStyle(section);
+   const fade=computed.backgroundColor&&computed.backgroundColor!=='rgba(0, 0, 0, 0)'?computed.backgroundColor:'#180b25';
+   section.style.setProperty('--btv-preview-fade',fade);
+   const wrap=document.createElement('div');wrap.className='btv-see-more-wrap';
+   const link=document.createElement('a');link.className='btv-see-more';
+   link.href='/section.html?section='+encodeURIComponent(id);
+   link.target='_blank';link.rel='noopener noreferrer';link.textContent='See More';
+   link.setAttribute('aria-label','See more about '+id.replace(/-/g,' '));
+   wrap.appendChild(link);section.appendChild(wrap);
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyPreviews,{once:true});else applyPreviews();
+ window.addEventListener('load',applyPreviews,{once:true});
+ window.addEventListener('resize',syncHeader);
 })();
 </script>
 </head><body><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
