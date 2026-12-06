@@ -56,6 +56,27 @@ html{scroll-behavior:smooth}body{margin:0;background:#100719;color:#fff;font-fam
    
    content.querySelectorAll('section').forEach(sec=>{sec.classList.remove('landing-screen','section-preview-collapsed','section-preview-expanded');sec.style.maxHeight='none';sec.style.overflow='visible'});
    const detailFix=document.createElement('style');detailFix.textContent='#detailContent>section,#detailContent>.site-map{height:auto!important;min-height:calc(100svh - 64px);max-height:none!important;overflow:visible!important;padding-top:clamp(28px,5vh,60px)!important;padding-bottom:60px!important}#detailContent .section-preview-toggle-wrap{display:none!important}#detailContent .framework{display:block!important}';document.head.appendChild(detailFix);
+   // The requested anchor is cloned into the page asynchronously. Re-align only
+   // after insertion so the browser cannot stop at the top of the section page.
+   function alignRequestedSection(){
+     if(!location.hash)return;
+     let targetId;
+     try{targetId=decodeURIComponent(location.hash.slice(1));}
+     catch(e){targetId=location.hash.slice(1);}
+     const target=document.getElementById(targetId);
+     if(!target)return;
+     const sticky=document.querySelector('.detail-top');
+     const offset=(sticky?sticky.getBoundingClientRect().height:0)+14;
+     const top=target.getBoundingClientRect().top+window.scrollY-offset;
+     window.scrollTo({top:Math.max(0,top),behavior:'auto'});
+   }
+   function scheduleSectionAlignment(){
+     requestAnimationFrame(()=>requestAnimationFrame(alignRequestedSection));
+     setTimeout(alignRequestedSection,180);
+     setTimeout(alignRequestedSection,500);
+   }
+   scheduleSectionAlignment();
+   window.addEventListener('hashchange',scheduleSectionAlignment);
  }).catch(err=>{document.getElementById('detailContent').innerHTML='<div class="detail-error">'+err.message+' <a href="/">Return home</a>.</div>'});
 })();
 </script>
