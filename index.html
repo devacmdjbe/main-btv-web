@@ -39,10 +39,36 @@
       trigger.getAttribute('title') || trigger.textContent || '').replace(/\s+/g, ' ').trim();
     var path = destination.pathname.toLowerCase();
     var hash = destination.hash.toLowerCase();
+    var topMenuLink = trigger.matches('header nav.links > a');
+    var sideCardLink = trigger.matches('.home-news-actions.tv-action-cards > a');
+    var location = topMenuLink ? 'top_menu' : (sideCardLink ? 'side_card' : 'body');
+    var label = text;
+    var normalizedLabel = text.toLowerCase().replace(/\s+/g, ' ').trim();
     var eventName = '';
+
+    var menuEvents = {
+      'home': 'menu_home_click',
+      'about': 'menu_about_click',
+      'support us': 'support_us_click',
+      'fund request': 'fund_request_click',
+      'advertise': 'advertise_click',
+      'be a founder': 'founding_member_click',
+      'be a founding member': 'founding_member_click',
+      'news': 'menu_news_click',
+      'video library': 'menu_video_library_click',
+      'network': 'menu_network_click',
+      'listings': 'menu_listings_click',
+      'contact': 'menu_contact_click',
+      'follow us': 'menu_follow_us_click',
+      'sitemap': 'menu_sitemap_click'
+    };
 
     if (trigger.matches('.news-card-top50') || /\/flash-news(?:\/|$)/i.test(path)) {
       eventName = 'flash_news_click';
+    } else if ((topMenuLink || sideCardLink) && menuEvents[normalizedLabel]) {
+      eventName = menuEvents[normalizedLabel];
+    } else if (/\/(?:news-shot|news|flash-news)(?:\/|$)/i.test(path)) {
+      eventName = 'bulletin_open';
     } else if (hash === '#advertise' || trigger.matches('[data-ga-event="advertise"]')) {
       eventName = 'advertise_click';
     } else if (hash === '#founders' || trigger.matches('.interest, [data-ga-event="founding-member"]')) {
@@ -50,8 +76,6 @@
     } else if (hash === '#fund-request' || destination.hostname.toLowerCase() === 'funderspro.in' ||
       trigger.matches('[data-ga-event="fund-request"]') || /fund request/i.test(text)) {
       eventName = 'fund_request_click';
-    } else if (/\/(?:news-shot|news|flash-news)(?:\/|$)/i.test(path)) {
-      eventName = 'bulletin_open';
     } else if (/^https?:$/.test(destination.protocol) &&
       destination.hostname.toLowerCase() !== 'brahminstv.com' &&
       !destination.hostname.toLowerCase().endsWith('.brahminstv.com')) {
@@ -59,7 +83,11 @@
     }
 
     if (eventName) {
-      gtag('event', eventName, { link_url: href, link_text: text });
+      gtag('event', eventName, {
+        menu_item: label,
+        link_url: href,
+        click_location: location
+      });
     }
   }, true);
 })();
