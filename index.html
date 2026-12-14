@@ -49,6 +49,9 @@
     var menuEvents = {
       'home': 'menu_home_click',
       'about': 'menu_about_click',
+      'about us': 'menu_about_click',
+      'matrimony': 'menu_matrimony_click',
+      'free forever deva job portal devajobportal.com': 'deva_job_portal_click',
       'support us': 'support_us_click',
       'fund request': 'fund_request_click',
       'advertise': 'advertise_click',
@@ -1575,7 +1578,105 @@ main,section,article,.wrap,.network-grid,.directory-preview-strip{min-width:0}
   }
 }
 </style>
-</head><body><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About</a><a href="#support-brahmins-tv">Support Us</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
+<style id="matrimony-landing-styles">
+/* Premium Matrimony presentation */
+.matrimony-landing{position:relative;isolation:isolate;display:block!important;padding:82px 24px 88px!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 10%,rgba(171,111,211,.28),transparent 48%),radial-gradient(ellipse at 50% 100%,rgba(197,145,53,.12),transparent 55%),linear-gradient(135deg,#100719 0%,#35104f 52%,#180923 100%)!important;color:#fff!important;text-align:center!important;border-top:1px solid rgba(246,201,78,.62)!important;border-bottom:1px solid rgba(246,201,78,.62)!important}
+.matrimony-landing:before{content:"";position:absolute;z-index:-1;inset:22px 24px;border:1px solid rgba(246,201,78,.22);border-radius:22px;box-shadow:inset 0 0 50px rgba(246,201,78,.035),0 0 70px rgba(0,0,0,.16);pointer-events:none}
+.matrimony-landing .wrap{position:relative;width:min(900px,100%)!important;max-width:900px!important;margin:0 auto!important;padding:28px 24px 30px!important}
+.matrimony-landing .matrimony-kicker{display:inline-block;margin:0 0 18px!important;padding:8px 17px;border:1px solid rgba(246,201,78,.5);border-radius:999px;background:rgba(246,201,78,.08);color:#f6c94e!important;font-size:10px!important;font-weight:900!important;letter-spacing:.2em!important}
+.matrimony-landing h2{margin:0 0 18px!important;color:#fff!important;font:800 clamp(36px,4.4vw,56px)/1.12 'Playfair Display',Georgia,serif!important;text-shadow:0 5px 28px rgba(0,0,0,.32)!important}
+.matrimony-landing h2:after{content:none!important;display:none!important}
+.matrimony-landing h3{margin:0 0 16px!important;color:#ffe08a!important;font:700 clamp(21px,2.5vw,30px)/1.3 'Playfair Display',Georgia,serif!important}
+.matrimony-landing p:not(.matrimony-kicker){max-width:680px!important;margin:0 auto 28px!important;color:#f4edf7!important;font-size:16px!important;line-height:1.7!important}
+.matrimony-landing .btn{min-width:220px!important;min-height:54px!important;margin:0!important;padding:15px 28px!important;border:1px solid #fff0b2!important;border-radius:999px!important;background:linear-gradient(135deg,#f2c85c,#ffe9a6 55%,#dba83c)!important;color:#24132d!important;font-weight:900!important;letter-spacing:.01em!important;box-shadow:0 8px 28px rgba(0,0,0,.34),0 0 28px rgba(246,201,78,.18)!important;transition:transform .2s ease,box-shadow .2s ease!important}
+.matrimony-landing .btn:hover{transform:translateY(-2px)!important;box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 34px rgba(246,201,78,.28)!important}
+@media(max-width:760px){.matrimony-landing{padding:54px 14px 60px!important}.matrimony-landing:before{inset:12px 9px;border-radius:16px}.matrimony-landing .wrap{padding:24px 14px!important}.matrimony-landing h2{font-size:clamp(32px,9vw,44px)!important}.matrimony-landing h3{font-size:22px!important}.matrimony-landing p:not(.matrimony-kicker){font-size:14px!important;line-height:1.6!important}.matrimony-landing .btn{min-height:50px!important}}
+
+.matrimony-landing .matrimony-actions{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:14px!important;margin-top:4px!important}
+.matrimony-landing .matrimony-register-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:180px!important;min-height:54px!important;padding:14px 24px!important;border:1px solid rgba(255,231,169,.7)!important;border-radius:999px!important;background:rgba(255,255,255,.055)!important;color:#fff2c9!important;font:800 14px/1.2 'DM Sans',Arial,sans-serif!important;text-decoration:none!important;letter-spacing:.02em!important;box-shadow:inset 0 0 18px rgba(255,255,255,.035),0 6px 20px rgba(0,0,0,.18)!important;transition:background .2s ease,border-color .2s ease,transform .2s ease!important}
+.matrimony-landing .matrimony-register-btn:hover{background:rgba(246,201,78,.13)!important;border-color:#ffe08a!important;transform:translateY(-2px)!important}
+@media(max-width:560px){.matrimony-landing .matrimony-actions{gap:10px!important}.matrimony-landing .matrimony-actions>a{width:min(100%,260px)!important;min-width:0!important}}
+
+/* Registration/login visual preview — display only; all actions continue to the live portal. */
+.matrimony-landing .matrimony-intro{margin-bottom:30px!important}
+.matrimony-preview{width:min(980px,100%);margin:30px auto 0;padding:20px;border:1px solid rgba(246,201,78,.48);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.055));box-shadow:0 24px 70px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.12);text-align:left;backdrop-filter:blur(10px)}
+.matrimony-preview-head{display:flex;align-items:center;gap:12px;padding:4px 4px 18px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff}
+.matrimony-preview-mark{display:grid;place-items:center;flex:0 0 42px;height:42px;border:1px solid rgba(246,201,78,.55);border-radius:12px;color:#f6c94e;font-size:23px;background:rgba(246,201,78,.09)}
+.matrimony-preview-head strong{display:block;font:700 18px/1.25 Georgia,serif;color:#fff}
+.matrimony-preview-head small,.matrimony-preview-card-title small{display:block;margin-top:4px;color:#cfc2d8;font-size:11px}
+.matrimony-preview-tag{margin-left:auto;padding:7px 10px;border:1px solid rgba(246,201,78,.45);border-radius:999px;color:#ffe08a;font-size:9px;font-weight:900;letter-spacing:.12em;white-space:nowrap}
+.matrimony-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:18px}
+.matrimony-preview-card{padding:22px;border:1px solid #eadfce;border-radius:14px;background:linear-gradient(160deg,#fffefa,#f8f1e8);box-shadow:0 8px 24px rgba(0,0,0,.13);color:#302536}
+.matrimony-preview-card-title{display:flex;align-items:center;gap:10px;margin-bottom:17px}
+.matrimony-preview-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#f3e5c5;color:#7b5420;font-size:20px}
+.matrimony-preview-card-title strong{display:block;color:#4a173e;font-size:15px;font-weight:800}
+.matrimony-preview-card-title small{color:#766b70;font-size:10px}
+.matrimony-preview-card label{display:block;margin:10px 0 5px;color:#51454c;font-size:10px;font-weight:800}
+.matrimony-fake-input{height:37px;display:flex;align-items:center;padding:0 11px;border:1px solid #ded6d0;border-radius:7px;background:#fff;color:#a39aa0;font-size:11px;box-shadow:inset 0 1px 2px rgba(0,0,0,.025)}
+.matrimony-password{justify-content:space-between;letter-spacing:.02em}
+.matrimony-password span{color:#877b81;font-size:13px}
+.matrimony-preview-primary,.matrimony-preview-secondary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px;padding:12px 15px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:900}
+.matrimony-preview-primary{background:linear-gradient(120deg,#d9ae51,#f5dc96);color:#321b2b;box-shadow:0 5px 14px rgba(138,94,27,.18)}
+.matrimony-preview-secondary{background:#4b1744;color:#fff;border:1px solid #75436d}
+.matrimony-preview-primary span,.matrimony-preview-secondary span{font-size:17px}
+.matrimony-preview-foot{display:block;margin-top:9px;color:#80757a;font-size:9px;text-align:center}
+.matrimony-preview-forgot{display:inline-block;margin-top:12px;color:#6a3c64;font-size:10px;font-weight:700;text-decoration:underline}
+.matrimony-login-note{margin-top:25px;padding:12px;border-radius:8px;background:#f5eee5;color:#655963;font-size:10px;line-height:1.5}
+.matrimony-preview-bottom{padding:17px 5px 2px;text-align:center;color:#e8ddeb;font-size:11px}
+.matrimony-preview-bottom a{color:#ffe08a;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.matrimony-landing .matrimony-preview-disclaimer{margin:12px auto 0!important;color:#cdbed3!important;font-size:10px!important;opacity:.85}
+@media(max-width:700px){.matrimony-preview{padding:12px;margin-top:22px;border-radius:15px}.matrimony-preview-grid{grid-template-columns:1fr;gap:12px;padding-top:12px}.matrimony-preview-card{padding:17px}.matrimony-preview-head{align-items:flex-start}.matrimony-preview-head strong{font-size:15px}.matrimony-preview-tag{font-size:8px;padding:6px 8px}.matrimony-preview-bottom{line-height:1.7}}
+
+/* Unified Matrimony section: message on the left, portal preview on the right. */
+.matrimony-landing{padding:54px 24px 58px!important;text-align:left!important}
+.matrimony-landing .wrap.matrimony-layout{width:min(1380px,100%)!important;max-width:1380px!important;display:grid!important;grid-template-columns:minmax(250px,.72fr) minmax(0,1.55fr)!important;align-items:center!important;gap:34px!important;padding:26px 28px!important}
+.matrimony-copy{min-width:0;text-align:left!important}
+.matrimony-landing .matrimony-copy .matrimony-kicker{margin:0 0 18px!important}
+.matrimony-landing .matrimony-copy h2{font-size:clamp(34px,3.3vw,48px)!important;line-height:1.08!important;margin:0 0 18px!important}
+.matrimony-landing .matrimony-copy h3{font-size:clamp(21px,2vw,27px)!important;margin:0 0 16px!important}
+.matrimony-landing .matrimony-copy .matrimony-intro{margin:0!important;max-width:440px!important}
+.matrimony-landing .matrimony-copy .matrimony-preview-disclaimer{margin:22px 0 0!important;max-width:440px!important;text-align:left!important;font-size:11px!important}
+.matrimony-landing .matrimony-preview{width:100%!important;max-width:none!important;margin:0!important;padding:18px!important}
+.matrimony-preview-grid{gap:12px!important}
+.matrimony-preview-card{padding:18px!important}
+@media(max-width:980px){
+ .matrimony-landing .wrap.matrimony-layout{grid-template-columns:1fr!important;gap:24px!important;padding:22px 18px!important}
+ .matrimony-copy{text-align:center!important}
+ .matrimony-landing .matrimony-copy .matrimony-kicker{margin-left:auto!important;margin-right:auto!important}
+ .matrimony-landing .matrimony-copy .matrimony-intro,.matrimony-landing .matrimony-copy .matrimony-preview-disclaimer{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+ .matrimony-landing .matrimony-preview{max-width:900px!important;margin:0 auto!important}
+}
+@media(max-width:700px){
+ .matrimony-landing{padding:38px 14px 42px!important}
+ .matrimony-landing .wrap.matrimony-layout{padding:18px 12px!important}
+ .matrimony-preview-grid{grid-template-columns:1fr!important}
+}
+
+/* Desktop-friendly full-player fullscreen control. */
+#tv-stage .tv-fullscreen-header{flex:0 0 auto;border:1px solid #f6c94e99;border-radius:999px;padding:6px 11px;background:#35104f;color:#ffe08a;font:800 10px/1.2 Arial,sans-serif;white-space:nowrap;cursor:pointer}
+#tv-stage .tv-fullscreen-header:hover{background:#54206f}
+#tv-stage .tv-panel:fullscreen{width:100vw!important;height:100vh!important;max-width:none!important;margin:0!important;padding:12px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;background:#08040d!important;border:0!important;border-radius:0!important}
+#tv-stage .tv-panel:fullscreen .tv-screen{width:100%!important;flex:1 1 auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
+#tv-stage .tv-panel:fullscreen .tv-panel-head{flex:0 0 auto!important}
+#tv-stage .tv-panel:fullscreen .tv-details,#tv-stage .tv-panel:fullscreen .tv-actions,#tv-stage .tv-panel:fullscreen .tv-status{flex:0 0 auto!important}
+#tv-stage .tv-panel:fullscreen .tv-fullscreen-header{display:none!important}
+
+/* Keep the job-portal card legible in the two-column mobile layout. */
+#tv-stage .tv-action-cards>a:first-child{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
+#tv-stage .tv-action-cards>a:first-child span{display:block!important;font-size:12px!important;line-height:1.15!important;white-space:nowrap!important}
+#tv-stage .tv-action-cards>a:first-child strong{display:block!important;font-size:14px!important;line-height:1.15!important;white-space:nowrap!important}
+#tv-stage .tv-action-cards>a:first-child small{display:block!important;font-size:10px!important;line-height:1.1!important;white-space:nowrap!important;color:#ffe08a!important}
+.matrimony-preview-tag{display:none!important}
+.matrimony-preview-head>div{min-width:0!important;flex:1 1 auto!important}
+.matrimony-preview-head strong{max-width:100%!important}
+
+#tv-stage .tv-header-right{display:flex!important;align-items:center!important;gap:8px!important}
+#tv-stage .tv-mute-header{flex:0 0 auto!important;width:32px!important;height:30px!important;display:grid!important;place-items:center!important;padding:0!important;border:1px solid #ffffff88!important;border-radius:999px!important;background:#08040de8!important;color:#fff!important;font:700 16px/1 Arial,sans-serif!important;cursor:pointer!important}
+#tv-stage .tv-mute-header:hover{background:#f6c94e!important;color:#241407!important}
+#tv-stage .tv-mute-header:disabled{opacity:.45!important;cursor:wait!important}
+@media(max-width:760px){#tv-stage .tv-mute-header{width:29px!important;height:28px!important;font-size:14px!important}}
+</style>
+</head><body><header><div class="wrap nav"><a class="brand" href="#top" aria-label="Brahmins TV">Brahmins TV</a><button class="menu" aria-label="Menu">☰</button><nav class="links"><a class="active" href="#tv-stage">Home</a><a href="#vision">About Us</a><a href="#matrimony">Matrimony</a><a href="#support-brahmins-tv">Support Us</a><a href="#fund-request" class="fund-request-nav">Fund Request</a><a href="#advertise">Advertise</a><a href="#founders">Be a Founder</a><a href="#news">News</a><a href="#watch-videos">Video Library</a><a href="#network">Network</a><a href="#listings">Listings</a><a href="#contact">Contact</a><a href="#social">Follow Us</a><a href="#site-map">Sitemap</a></nav></div></header><main id="top"><section class="tv-stage" id="tv-stage" aria-labelledby="tv-stage-title">
   <div class="tv-wrap">
     <div class="tv-head">
       <div>
@@ -1587,11 +1688,9 @@ main,section,article,.wrap,.network-grid,.directory-preview-strip{min-width:0}
     <div class="tv-grid">
       <article class="tv-panel" data-panel="right">
         <div class="tv-panel-head">
-          <button class="tv-mute-overlay tv-mute-header-left" type="button" data-action="mute" aria-label="Unmute video" title="Unmute video" disabled>🔇</button>
           <div><strong>BRAHMINS TV CHANNEL <span class="tv-trial-run">· DIGITAL TRIAL RUN</span></strong><span>Our videos · Random selection · Auto progression</span></div>
           <div class="tv-header-right">
-            <button class="tv-mute-overlay tv-mute-header-right" type="button" data-action="mute" aria-label="Unmute video" title="Unmute video" disabled>🔇</button>
-            <button type="button" id="hideTvPlayer" aria-controls="tv-stage" class="tv-hide-inline">Hide Brahmins TV ↓</button><span class="tv-tag">BRAHMINS TV</span>
+            <button type="button" data-action="fullscreen" class="tv-fullscreen-header" aria-label="View Brahmins TV fullscreen" title="Fullscreen">⛶ Full Screen</button><button type="button" class="tv-mute-header" data-action="mute" aria-label="Mute video" title="Mute video" disabled>🔇</button><button type="button" id="hideTvPlayer" aria-controls="tv-stage" class="tv-hide-inline">Hide Brahmins TV ↓</button><span class="tv-tag">BRAHMINS TV</span>
           </div>
         </div>
         <div class="tv-screen">
@@ -1605,7 +1704,6 @@ main,section,article,.wrap,.network-grid,.directory-preview-strip{min-width:0}
         <div class="tv-actions">
           <button class="tv-action" type="button" data-action="play">▶ Play</button>
           <button class="tv-action" type="button" data-action="pause" disabled>Pause</button>
-          <button class="tv-action" type="button" data-action="mute" disabled>Unmute</button>
           <button class="tv-action" type="button" data-action="next" disabled>Next random video</button>
           <button class="tv-action" type="button" data-action="fullscreen">Fullscreen</button>
         </div>
@@ -1613,9 +1711,42 @@ main,section,article,.wrap,.network-grid,.directory-preview-strip{min-width:0}
       </article>
     </div>
     
-    <div class="home-news-actions tv-action-cards" aria-label="Brahmins TV quick actions"><a href="#support-brahmins-tv">Support Us</a><a href="#advertise">Advertise</a><a href="#founders" class="interest">Be a Founding Member</a><a href="https://funderspro.in" target="_blank" rel="noopener noreferrer">Fund Request</a><a href="#news">News</a><a href="#network">Network</a></div><p class="tv-footnote">Brahmins TV videos play in a single full-width player. The next channel video is selected randomly when playback finishes. Flash News remains available in the fixed ticker at the bottom.</p>
+    <div class="home-news-actions tv-action-cards" aria-label="Brahmins TV quick actions"><a href="https://DevaJobPortal.com" target="_blank" rel="noopener noreferrer"><span>Free Forever</span><strong>Deva Job Portal</strong><small>DevaJobPortal.com</small></a><a href="#matrimony"><span>Brahmins TV Matrimonial</span></a><a href="#support-brahmins-tv">Support Us</a><a href="#advertise">Advertise</a><a href="#founders" class="interest">Be a Founding Member</a><a href="https://funderspro.in" target="_blank" rel="noopener noreferrer">Fund Request</a><a href="#news">News</a><a href="#network">Network</a></div><p class="tv-footnote">Brahmins TV videos play in a single full-width player. The next channel video is selected randomly when playback finishes. Flash News remains available in the fixed ticker at the bottom.</p>
   </div>
-</section></main><main><section class="hero"><div class="wrap"><div><div class="eyebrow">NEWS &nbsp;|&nbsp; CULTURE &nbsp;|&nbsp; HERITAGE &nbsp;|&nbsp; PEOPLE</div><h1>Brahmins TV<br><em>Brahmins TV&nbsp; | &nbsp;Unbowed. Unafraid.&nbsp; | &nbsp;Brahmins TV</em></h1><div class="hero-md-message hero-md-message-primary"><p>FROM THE MD &amp; CHIEF EDITOR</p><blockquote>“Time to start a new TV channel — but start it with discipline, credibility and patience. Build the audience first, grow the programming steadily and scale the network as collective capability and resources allow.”</blockquote><strong>Devarajan N.R. (NRD)</strong><span>MD &amp; Chief Editor · Brahmins TV</span></div></div><div class="hero-panel"><iframe class="hero-video" src="https://www.youtube-nocookie.com/embed/nSRYpznBAtM?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=nSRYpznBAtM&amp;controls=1&amp;rel=0&amp;playsinline=1" title="Brahmins TV homepage hero video" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></section><section class="vision" id="vision"><div class="wrap vision-grid"><div><p style="color:#5d2690;font-weight:800;letter-spacing:.15em;font-size:11px">ABOUT BRAHMINS TV</p><h2>A credible media platform for people who want to be heard.</h2></div><div><p class="lead" style="color:#4f4655">Brahmins TV is being developed as a digital-first media network, beginning online and growing progressively towards television and OTT.</p><p style="color:#6a6070">The initiative is focused on <strong>Brahmin • General Castes (GC) • EWS • Middle-class • Tax-paying community</strong>, while aiming to serve a wider public through responsible journalism, useful information, culture, heritage, entertainment and community-focused programming.</p><div class="md-profile-link" style="margin-top:22px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#f2e8ff,#fff5d9);border:1px solid #dcc5ed"><strong style="display:block;color:#35104f;font-size:17px">Meet Our MD &amp; Chief Editor — Devarajan N.R. (NRD)</strong><p style="margin:7px 0 14px;color:#51445c;font-size:14px">Learn more about the Chairman’s business experience, leadership and vision for the SaiDev Group ecosystem.</p><a href="https://saidevgroup-com.devarajan-jupiter.workers.dev/chairman" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;background:#35104f;color:#fff;border:1px solid #f6c94e;border-radius:999px;padding:11px 16px;font-weight:800;font-size:13px">Read the Chairman’s Profile </a></div></div></div></section><section class="support-campaign" id="support-brahmins-tv">
+</section></main><main><section class="hero"><div class="wrap"><div><div class="eyebrow">NEWS &nbsp;|&nbsp; CULTURE &nbsp;|&nbsp; HERITAGE &nbsp;|&nbsp; PEOPLE</div><h1>Brahmins TV<br><em>Brahmins TV&nbsp; | &nbsp;Unbowed. Unafraid.&nbsp; | &nbsp;Brahmins TV</em></h1><div class="hero-md-message hero-md-message-primary"><p>FROM THE MD &amp; CHIEF EDITOR</p><blockquote>“Time to start a new TV channel — but start it with discipline, credibility and patience. Build the audience first, grow the programming steadily and scale the network as collective capability and resources allow.”</blockquote><strong>Devarajan N.R. (NRD)</strong><span>MD &amp; Chief Editor · Brahmins TV</span></div></div><div class="hero-panel"><iframe class="hero-video" src="https://www.youtube-nocookie.com/embed/nSRYpznBAtM?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=nSRYpznBAtM&amp;controls=1&amp;rel=0&amp;playsinline=1" title="Brahmins TV homepage hero video" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></section><section class="vision" id="vision"><div class="wrap vision-grid"><div><p style="color:#5d2690;font-weight:800;letter-spacing:.15em;font-size:11px">ABOUT BRAHMINS TV</p><h2>A credible media platform for people who want to be heard.</h2></div><div><p class="lead" style="color:#4f4655">Brahmins TV is being developed as a digital-first media network, beginning online and growing progressively towards television and OTT.</p><p style="color:#6a6070">The initiative is focused on <strong>Brahmin • General Castes (GC) • EWS • Middle-class • Tax-paying community</strong>, while aiming to serve a wider public through responsible journalism, useful information, culture, heritage, entertainment and community-focused programming.</p><div class="md-profile-link" style="margin-top:22px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#f2e8ff,#fff5d9);border:1px solid #dcc5ed"><strong style="display:block;color:#35104f;font-size:17px">Meet Our MD &amp; Chief Editor — Devarajan N.R. (NRD)</strong><p style="margin:7px 0 14px;color:#51445c;font-size:14px">Learn more about the Chairman’s business experience, leadership and vision for the SaiDev Group ecosystem.</p><a href="https://saidevgroup-com.devarajan-jupiter.workers.dev/chairman" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;background:#35104f;color:#fff;border:1px solid #f6c94e;border-radius:999px;padding:11px 16px;font-weight:800;font-size:13px">Read the Chairman’s Profile </a></div></div></div></section><section class="matrimony-landing" id="matrimony" aria-labelledby="matrimony-title">
+  <div class="wrap matrimony-layout">
+    <div class="matrimony-copy">
+      <p class="matrimony-kicker">OPEN TO ALL COMMUNITIES</p>
+      <h2 id="matrimony-title">Brahmins TV Matrimony</h2>
+      <h3>Your Search for a Meaningful Match Begins Here.</h3>
+      <p class="matrimony-intro">Discover profiles, connect with families and explore matrimonial opportunities.</p>
+      <p class="matrimony-preview-disclaimer">This is a visual preview. Registration and login are securely completed on the Matrimonial portal.</p>
+    </div>
+    <div class="matrimony-preview" aria-label="Preview of Matrimonial registration and login">
+      <div class="matrimony-preview-head"><span class="matrimony-preview-mark">✦</span><div><strong>Welcome to Brahmins TV Matrimonial</strong><small>A trusted space to begin a meaningful connection</small></div></div>
+      <div class="matrimony-preview-grid">
+        <div class="matrimony-preview-card">
+          <div class="matrimony-preview-card-title"><span class="matrimony-preview-icon">＋</span><div><strong>New User? Register Free</strong><small>Create your account to get started</small></div></div>
+          <label>Full Name</label><div class="matrimony-fake-input">Enter your full name</div>
+          <label>Email Address</label><div class="matrimony-fake-input">you@example.com</div>
+          <label>Mobile / WhatsApp Number</label><div class="matrimony-fake-input">+91 98XXXXXXXX</div>
+          <label>Create Password</label><div class="matrimony-fake-input matrimony-password">Enter password <span>◉</span></div>
+          <a class="matrimony-preview-primary" href="https://brahminstv.com/matrimonial" target="_blank" rel="noopener noreferrer">Register Free <span>→</span></a>
+          <small class="matrimony-preview-foot">Registration and profile creation are free.</small>
+        </div>
+        <div class="matrimony-preview-card matrimony-login-card">
+          <div class="matrimony-preview-card-title"><span class="matrimony-preview-icon">↪</span><div><strong>Already Registered? Login</strong><small>Welcome back to your account</small></div></div>
+          <label>Email Address</label><div class="matrimony-fake-input">Enter your email address</div>
+          <label>Password</label><div class="matrimony-fake-input matrimony-password">Enter your password <span>◉</span></div>
+          <a class="matrimony-preview-secondary" href="https://brahminstv.com/matrimonial" target="_blank" rel="noopener noreferrer">Login to Your Account <span>→</span></a>
+          <a class="matrimony-preview-forgot" href="https://brahminstv.com/matrimonial" target="_blank" rel="noopener noreferrer">Forgot password?</a>
+          <div class="matrimony-login-note">Your privacy matters. Member profiles are accessible to registered users only.</div>
+        </div>
+      </div>
+      <div class="matrimony-preview-bottom">Already a member or ready to begin? <a href="https://brahminstv.com/matrimonial" target="_blank" rel="noopener noreferrer">Open the full Matrimonial portal ↗</a></div>
+    </div>
+  </div>
+</section><section class="support-campaign" id="support-brahmins-tv">
   <div class="wrap">
     <p class="support-campaign-eyebrow">SUPPORT BRAHMINS TV</p>
     <h2>Every form of support helps us grow.</h2>
