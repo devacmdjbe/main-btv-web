@@ -248,8 +248,26 @@
     render();
     createPlayer(true);
   }
+  // Capture manual skip clicks before any embedded-player overlays can consume them.
+  const skipToNext = event => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!panel.player || panel.items.length < 2) return;
+    panel.transitioning = false;
+    chooseNext();
+  };
+  root.querySelectorAll('.tv-screen .tv-next-overlay').forEach(button => {
+    button.addEventListener("click", skipToNext, true);
+    button.addEventListener("pointerdown", event => event.stopPropagation(), true);
+  });
+
   root.querySelectorAll("[data-action]").forEach(button => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", event => {
+      if (button.classList.contains("tv-next-overlay")) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
       const action = button.dataset.action;
       if (action === "play") {
         if (!panel.player) createPlayer(true);
@@ -273,9 +291,22 @@
         chooseNext();
       }
       if (action === "fullscreen") {
-        const screen = root.querySelector(".tv-screen");
-        if (document.fullscreenElement === screen) document.exitFullscreen?.();
-        else if (screen.requestFullscreen) screen.requestFullscreen().catch(() => setStatus("Fullscreen is not available in this browser."));
+        const target = root;
+        if (document.fullscreenElement) {
+          if (document.exitFullscreen) document.exitFullscreen().catch(() => setStatus("Unable to exit fullscreen."));
+        } else {
+          const request = target.requestFullscreen || target.webkitRequestFullscreen;
+          if (request) {
+            try {
+              const result = request.call(target, { navigationUI: "hide" });
+              if (result && typeof result.catch === "function") result.catch(() => setStatus("Fullscreen was blocked by the browser. Try the browser's fullscreen permission or YouTube's own fullscreen control."));
+            } catch (_) {
+              setStatus("Fullscreen is not available in this browser.");
+            }
+          } else {
+            setStatus("Fullscreen is not supported by this browser.");
+          }
+        }
       }
     });
   });
