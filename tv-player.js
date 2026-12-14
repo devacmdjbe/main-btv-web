@@ -256,9 +256,19 @@
     panel.transitioning = false;
     chooseNext();
   };
+  // Detect taps/clicks by screen coordinates at the document level. This also
+  // works when the YouTube iframe visually covers the arrow and receives the hit.
+  window.addEventListener("pointerdown", event => {
+    const button = root.querySelector(".tv-screen .tv-next-overlay");
+    if (!button || button.disabled) return;
+    const rect = button.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    skipToNext(event);
+  }, true);
   root.querySelectorAll('.tv-screen .tv-next-overlay').forEach(button => {
-    // Trigger on pointerdown: embedded YouTube players can swallow the later click.
-    button.addEventListener("pointerdown", skipToNext, true);
     button.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
