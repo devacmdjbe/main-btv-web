@@ -257,8 +257,15 @@
     chooseNext();
   };
   root.querySelectorAll('.tv-screen .tv-next-overlay').forEach(button => {
-    button.addEventListener("click", skipToNext, true);
-    button.addEventListener("pointerdown", event => event.stopPropagation(), true);
+    // Trigger on pointerdown: embedded YouTube players can swallow the later click.
+    button.addEventListener("pointerdown", skipToNext, true);
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    button.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") skipToNext(event);
+    }, true);
   });
 
   root.querySelectorAll("[data-action]").forEach(button => {
