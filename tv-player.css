@@ -343,3 +343,13 @@
     position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
   }
 }
+
+/* Keep manual skip arrow as the topmost clickable layer over YouTube on desktop and mobile. */
+#tv-stage .tv-screen{position:relative!important;isolation:isolate!important}
+#tv-stage .tv-screen .tv-youtube-player,
+#tv-stage .tv-screen iframe{z-index:1!important}
+#tv-stage .tv-screen .tv-next-overlay{
+ position:absolute!important;z-index:2147483000!important;pointer-events:auto!important;
+ touch-action:manipulation!important;visibility:visible!important;
+}
+#tv-stage .tv-screen .tv-next-overlay:disabled{pointer-events:none!important}
